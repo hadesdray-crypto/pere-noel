@@ -1,7 +1,7 @@
 {
- "version": "4.12",
+ "version": "4.13",
  "date": "9 décembre 2026",
  "notes": [
-  "Espace parents et réglages : seulement avec le code des grands à 6 chiffres. Plus de petit calcul pour entrer."
+  "Flèche retour : à l'accueil, l'appli propose de quitter."
  ]
 }
