@@ -20,12 +20,22 @@ body.tiny #btns .btn[data-a=py],body.tiny #btns .btn[data-a=pn]{display:none}
 .ansb{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-weight:800;background:#fff3cf;border:2px solid #f3c75a;color:#5a3418}.ansb.yes{background:#dff5e3;border-color:#1f7a3b}.ansb.no{background:#fde2df;border-color:#8a1f1b}
 .sim i{max-height:none!important;overflow:visible!important;font-size:.7rem!important}.nmbig{font-size:clamp(1.3rem,8vw,2.4rem)!important;word-break:break-word;line-height:1.05;max-width:94%!important}#panel{overflow-y:auto}#top h1{font-size:min(1.05rem,4.8vw)!important;line-height:1.1}#top{gap:4px}.ib{width:min(44px,11vw);height:min(44px,11vw);min-width:40px;min-height:40px;font-size:min(1.25rem,5.5vw)}#panel #say p{font-size:min(1.25rem,5.4vmin)}#panel .btn{font-size:min(1rem,4.6vmin)}#card{left:auto!important;right:2%!important;top:2%!important;width:min(52%,300px)!important;transform:none!important}#card .face{padding:7px}#card h2{font-size:min(1.15rem,4.4vmin)!important;margin:2px 0!important}#card p{font-size:min(.85rem,3.3vmin)!important;margin:2px 0!important}#card .pic{font-size:min(2.4rem,9vmin)!important}#card small{font-size:min(.75rem,3vmin)!important}.sim>span{font-size:min(.72rem,3vmin)!important}#toast{z-index:900!important}.sim i{font-size:min(.7rem,2.5vmin)!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis;max-width:100%}.sim button{min-width:0;overflow:hidden}#slots{gap:2px}#slots span{width:min(26px,5.6vmin)!important;height:min(26px,5.6vmin)!important;font-size:min(1rem,3.6vmin)!important}#card .tag{font-size:min(.8rem,3vmin)!important}#top{flex-wrap:nowrap}#top h1{min-width:0;overflow:hidden}.ib{flex:0 0 auto}#ages .chip{min-width:44px;min-height:44px}.dlg-foot button:disabled{opacity:.45}#dTabs{position:sticky;top:0;z-index:3;background:#fff4dc;padding:4px 0}
 .pic .tpic{width:auto;height:auto;max-width:clamp(52px,min(22vw,9.5vh),116px);max-height:clamp(52px,min(22vw,9.5vh),116px);object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+
+/* fluidité : chaque os des personnages est confié à la puce graphique (plus de redessin à chaque image) */
+.bone{will-change:transform}
+/* derrière le volet fermé, l'atelier ne s'agite pas pour rien */
+body.shutp .elf:not(.tech),body.shutp .elf:not(.tech) *{animation-play-state:paused!important}
+/* mode léger (tablette peu puissante) : on garde les gestes utiles, on coupe les petits mouvements permanents */
+body.lite .elf .ee,body.lite .elf .elfsvg .body,body.lite .elf:not(.walking):not(.dizzy) .elfsvg .hd,body.lite .elf.walking .hat,body.lite .elf.walking .elfsvg .hat,body.lite .elf.walking .elfsvg .hd{animation:none!important}
+body.lite .front::before,body.lite .front::after,body.lite .front .pic{animation:none!important}
+body.lite .pic .tpic,body.lite .btn .ic{filter:none!important}
+body.lite .spark,body.lite .confetti{text-shadow:none!important}
 </style></head><body>
 <meta name="theme-color" content="#2b1410">
 <title>Le Père Noël veut savoir</title>
 <script id="pn-loader">
 /* Chargeur de mise à jour : si une version plus récente a été téléchargée dans l'appli, on l'utilise à la place de celle-ci. */
-(function(){var B='4.13';try{var h=localStorage.getItem('pn_html'),v=localStorage.getItem('pn_html_v');
+(function(){var B='4.14';try{var h=localStorage.getItem('pn_html'),v=localStorage.getItem('pn_html_v');
 function c(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)>(b[i]||0)?1:-1}return 0}
 if(h&&v&&c(v,B)>0){window.__PN_SWAP=1;document.addEventListener('DOMContentLoaded',function(){window.__PN_SWAP=0;document.open();document.write(h);document.close();});}}catch(e){}})();
 </script>
@@ -309,14 +319,15 @@ input[type=text]{width:100%;padding:10px;border-radius:10px;border:2px solid #b0
 if(window.__PN_SWAP)return; /* une version plus récente va remplacer celle-ci */
 /* =====================  OUTILS  ===================== */
 const $=(s,r=document)=>r.querySelector(s);
+function liteOn(){try{return LITE.on}catch(e){return false}}
 const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('pn_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pn_'+k,JSON.stringify(v));return true}catch(e){return false}}};
-const APP={version:'4.13',date:'9 décembre 2026',
+const APP={version:'4.14',date:'9 décembre 2026',
   updateUrl:'https://raw.githubusercontent.com/hadesdray-crypto/pere-noel/main/version.json',
   htmlUrl:'https://raw.githubusercontent.com/hadesdray-crypto/pere-noel/main/app/index.html',
   apkUrl:'https://github.com/hadesdray-crypto/pere-noel/releases/latest/download/pere-noel.apk'};
-const CHANGELOG=[['4.13','9 décembre 2026',['Flèche retour : à l\'accueil, l\'appli propose de quitter.']],['4.12','9 décembre 2026',['Espace parents et réglages : seulement avec le code des grands à 6 chiffres. Plus de petit calcul pour entrer.']],['4.11','4 novembre 2026',["Recherche de cadeau beaucoup plus fine : mots de tous les jours, fautes, mots mal entendus, catégories, photos","Bouton « Je sais déjà ce que je veux » et jouet cité à la voix reconnu tout de suite","« Presque ! » ou « Pas du tout » pour guider le Père Noël","Vraies images pour une cinquantaine de jouets"]],['4.10','4 novembre 2026',["La scène du robot est bien plus visible ; l'aide « Oui, ou non ? » ne revient plus après un cadeau accepté"]],['4.9','4 novembre 2026',["Avant d'entrer, la mise en place se passe derrière le volet : lutins qui s'affairent, lumière qui s'allume, tests de voix du Père Noël","Scène d'ouverture « pièce manquante » à la place des guirlandes","La Mère Noël ne coupe plus jamais la parole","Un seul signal « À toi ! » (voix puis voyant rouge) et explication au début sur l'écoute","Bouton « Je me suis trompé » pour revenir à la question précédente"]],['4.8','4 novembre 2026',["Fin de la réparation du mur : les lutins disent « Voilà ! », le technicien se déplace et s'enfuit correctement"]],['4.7','4 novembre 2026',["Le traîneau vole en 3D devant le Père Noël puis s'écrase dans le mur, sans gêner l'écoute","5 scènes d'ouverture différentes avec le technicien (robot, guirlandes, ressort, mousse, cadeaux)","Catalogue de cadeaux agrandi : téléphones, consoles, oreillers, couettes, chaussures, jouets de supermarché"]],['4.6','4 novembre 2026',["Écoute plus fiable : le moteur embarqué ne se coupe plus par erreur, le micro s'arrête quand tu quittes l'appli"]],['4.5','4 novembre 2026',["Nouveau moteur d'écoute dans l'application (marche sans Internet) : il alterne avec celui du téléphone pour mieux comprendre oui, non, l'âge et le prénom, même dans le bruit"]],['4.4','4 novembre 2026',["Écoute cumulée : le Père Noël recoupe jusqu'à 3 essais (oui, non, prénom, âge) pour comprendre même dans le bruit, sans te faire répéter 20 fois", "Le volet descend jusqu'en bas de l'écran (plus d'encart marron vide) et remonte avec peine : à-coups, grincements, étincelles", "Derrière le volet, le technicien et les lutins s'affairent ; 3 gags différents à chaque ouverture, avec le Père Noël robot"]],['4.3','4 novembre 2026',["Écoute améliorée : le Père Noël dit « À toi ! », la lumière rouge s'allume tout de suite et tous les personnages se taisent tant qu'il écoute", "L'âge « huit ans » est mieux compris ; l'âge se choisit en deux temps (puce puis bouton « C'est bon »)", "Protection contre les touches involontaires : seuls les boutons réagissent, délai après chaque écran, double-tap et paume ignorés, boutons du haut en appui long", "L'écran reste allumé pendant l'utilisation", "Catalogue élargi : téléphones, consoles, tablettes, écouteurs, oreillers, couettes, chaussures, vêtements, sacs, beauté, sport… avec recherche par mots dans « Autre chose »", "Encadré du volet réduit", "Réglages : « Personnages tactiles » et correction du réglage « Parler plus vite »"]],['4.2','3 novembre 2026',["Nouvelle ouverture : un vieux volet métallique cuivré cache l'atelier ; on peut le soulever du doigt, il grince, puis il s'ouvre en accélérant et se range", "Gag du technicien : on l'entend visser le Père Noël derrière le volet ; surpris, il s'enfuit, le Père Noël robot se trahit, Mère Noël passe lui dire coucou", "Introduction plus courte, option « Ouverture animée » dans les Réglages", "Correction importante : les réactions des lutins à chaque réponse fonctionnent à nouveau", "Moins de bulles de texte quand la voix marche : elles s'affichent seulement si le Père Noël n'est pas entendu"]],['4.1','3 novembre 2026',["Le Père Noël écoute mieux : plus d'essais, meilleure reconnaissance du oui et du non, et un petit clavier en bas pour écrire la réponse quand il y a du bruit", "Le Père Noël parle un peu plus vite (réglage « Parler plus vite » dans les Réglages)", "Sept façons différentes d'annoncer un cadeau trouvé, et de réagir quand il se trompe : les lutins regardent, rient ou s'exclament", "Le traîneau qui traverse le mur se voit et s'entend beaucoup mieux", "Les lutins sont plus vivants et curieux ; les jambes ne se croisent plus", "Deux doigts sur l'écran : plus de zoom ni de déplacement", "Toutes les nouvelles phrases sont enregistrables dans le menu Concepteur"]],['4.0','3 novembre 2026',["Six façons différentes de se présenter pour le Père Noël (au hasard, jamais deux fois la même d'affilée)", "Marche des lutins plus naturelle : un vrai pas à chaque jambe, cadence accordée à la vitesse, demi-tour fluide"]],['3.9','3 novembre 2026',["Au tout début, le « Père Noël » se trahit : c'est un robot chercheur de cadeaux ! Oups… il reprend vite son rôle", "Une petite cabane de Noël en bois autour de la scène, comme accrochée (réglage « Cadre en bois » : Réglages › Avec / Sans le cadre)", "Surprise : le traîneau défonce le mur ! Les lutins réparent pendant que le Père Noël cherche ton cadeau", "Corps des personnages : bras et membres toujours bien attachés"]],['3.8','3 novembre 2026',["Le Père Noël s'adapte à l'âge : très attentif avec les tout-petits (encouragements « Bravo ! », il guide vers le gros bouton vert et répète jusqu'à 3 fois)", "Pour les 5-8 ans : aide plus légère", "Pour les grands : plus d'aide, il laisse répondre tranquillement"]],['3.7','3 novembre 2026',["Le Père Noël t'invite : « Viens près de moi », puis une sonnerie et « À toi ! » quand c'est ton tour, et il répète si tu ne réponds pas", "Père Noël : vraies mains (gants) et nouveau bonnet", "Lutins : jambes bien attachées au bassin", "Pour les 2-4 ans : très gros boutons, moins de texte, boutons qui pulsent pour montrer où toucher", "Toutes les icônes des boutons sont maintenant dessinées (plus d'emojis)"]],['3.6','3 novembre 2026',["Plus personne ne passe devant le Père Noël (sauf la Mère Noël, qui fait ce qu'elle veut)", "La Mère Noël se tient bien visible à côté du fauteuil"]],['3.5','3 novembre 2026',["Nouveau look « Livre de Noël » : tout est redessiné en vectoriel, net sur tous les écrans", "Père Noël, Mère Noël, lutins et décor repensés, avec une vraie perspective", "Les anciens styles restent choisissables dans Réglages"]],['3.4','3 novembre 2026',["Père Noël plus rond et assis tout près de toi, au premier plan", "Nouveau, pour les parents : Réglages › Concepteur — enregistrer sa propre voix pour chaque phrase du Père Noël, et régler l'apparence (taille, rondeur, position, couleurs, voix)", "La question sur les jeux d'extérieur est mieux formulée", "Texte système très agrandi : l'écran de jeu reste lisible et utilisable", "Mise à jour : le chargement reste visible à l'écran"]],['3.3','3 novembre 2026',["Atelier recalculé en vraie 3D d’après le décor : chaque lutin, meuble et personnage a sa taille réelle selon sa distance, et grandit quand il s’approche", "Père Noël refait avec sa planche complète : bras avec épaules et coudes, mains posées sur les genoux, la barbe passe devant les épaules ; il cligne des yeux, plisse les yeux et se caresse la barbe quand il réfléchit", "Les lutins tiennent leurs vrais outils dans la main (marteau, scie, pinceau, balai, éponge), dans le bon sens ; tous disent bonjour", "Le Père Noël parle comme dans Akinator : « Ton cadeau, est-ce qu’il a des roues ? » ; il répète ta réponse pour la valider, prend le temps de réfléchir, puis pose la question suivante", "Ton prénom s’écrit en grand à l’écran pour vérifier que c’est le bon", "Pour les tout-petits (5 ans et moins) : seulement Oui, Non et Je ne sais pas", "Écrans courts et paysage : tout reste visible, lutins mieux répartis", "Nouveau dans les Réglages : choix du style des images (illustrations ou dessin fait main)"]],['2.2','2 novembre 2026',["Le fauteuil du Père Noël reste fixe : seul le Père Noël bouge (respiration, pied, rire)","La bouche bouge nettement pendant toute la parole, pour le Père Noël et la Mère Noël","Réglage « Texte écrit à l’écran » : si tu le coupes, il n’y a plus que la voix"]],['2.1','2 novembre 2026',["Écran d’entrée : un toucher, et le Père Noël parle tout de suite (la voix se déverrouille dans ce toucher)","Le Père Noël se présente à chaque ouverture : qui il est, où on est, ce qu’il va faire, puis il attend ta réponse","Plus de prénom gardé d’une fois sur l’autre : chaque enfant arrive comme la première fois ; la liste reste pour les parents","Si le téléphone ne dit jamais qu’une phrase est finie, le jeu continue quand même","Réglages : bouton « Tester la voix » qui explique ce qui se passe sur ce téléphone"]],['2.0','2 novembre 2026',["Nouvel atelier entièrement redessiné, en profondeur : le fond est loin, les lutins du fond sont petits et passent derrière les établis, ceux de devant sont grands", "Le Père Noël est assis sur le côté, près de la cheminée : il te parle mais surveille aussi son atelier du coin de l’œil", "Onze lutins qui marchent, bricolent et se promènent partout, grande fenêtre sur la nuit, lampes, cheminée, sapin, cadeaux", "Plus aucune image incrustée : tout est dessiné dans l’appli (boutons, visiteurs, boule à neige)", "La voix du Père Noël est plus fiable : elle se déverrouille au premier toucher, parle phrase par phrase et se relance toute seule si le téléphone ne démarre pas"]],
+const CHANGELOG=[['4.14','9 décembre 2026',["Plus fluide sur les tablettes peu puissantes : l’appli le voit toute seule et passe en animation légère (réglable dans les Réglages).", "Le Père Noël trouve mieux : 12 nouvelles questions (console, cartes, dormir, ballon…), une question de vérification avant de proposer, et une erreur de réponse ne fait plus perdre le bon cadeau.", "12 nouveaux cadeaux (trampoline, aquarium, billes, pistolet à eau, Monopoly, Uno, bébé qui pleure…) et des mots d’enfants mieux compris (« la play », « AirPods »…).", "À la voix : « ouais », « okay », « voilà » sont compris ; « presque » quand il propose un cadeau veut dire « presque »."]],['4.13','9 décembre 2026',['Flèche retour : à l\'accueil, l\'appli propose de quitter.']],['4.12','9 décembre 2026',['Espace parents et réglages : seulement avec le code des grands à 6 chiffres. Plus de petit calcul pour entrer.']],['4.11','4 novembre 2026',["Recherche de cadeau beaucoup plus fine : mots de tous les jours, fautes, mots mal entendus, catégories, photos","Bouton « Je sais déjà ce que je veux » et jouet cité à la voix reconnu tout de suite","« Presque ! » ou « Pas du tout » pour guider le Père Noël","Vraies images pour une cinquantaine de jouets"]],['4.10','4 novembre 2026',["La scène du robot est bien plus visible ; l'aide « Oui, ou non ? » ne revient plus après un cadeau accepté"]],['4.9','4 novembre 2026',["Avant d'entrer, la mise en place se passe derrière le volet : lutins qui s'affairent, lumière qui s'allume, tests de voix du Père Noël","Scène d'ouverture « pièce manquante » à la place des guirlandes","La Mère Noël ne coupe plus jamais la parole","Un seul signal « À toi ! » (voix puis voyant rouge) et explication au début sur l'écoute","Bouton « Je me suis trompé » pour revenir à la question précédente"]],['4.8','4 novembre 2026',["Fin de la réparation du mur : les lutins disent « Voilà ! », le technicien se déplace et s'enfuit correctement"]],['4.7','4 novembre 2026',["Le traîneau vole en 3D devant le Père Noël puis s'écrase dans le mur, sans gêner l'écoute","5 scènes d'ouverture différentes avec le technicien (robot, guirlandes, ressort, mousse, cadeaux)","Catalogue de cadeaux agrandi : téléphones, consoles, oreillers, couettes, chaussures, jouets de supermarché"]],['4.6','4 novembre 2026',["Écoute plus fiable : le moteur embarqué ne se coupe plus par erreur, le micro s'arrête quand tu quittes l'appli"]],['4.5','4 novembre 2026',["Nouveau moteur d'écoute dans l'application (marche sans Internet) : il alterne avec celui du téléphone pour mieux comprendre oui, non, l'âge et le prénom, même dans le bruit"]],['4.4','4 novembre 2026',["Écoute cumulée : le Père Noël recoupe jusqu'à 3 essais (oui, non, prénom, âge) pour comprendre même dans le bruit, sans te faire répéter 20 fois", "Le volet descend jusqu'en bas de l'écran (plus d'encart marron vide) et remonte avec peine : à-coups, grincements, étincelles", "Derrière le volet, le technicien et les lutins s'affairent ; 3 gags différents à chaque ouverture, avec le Père Noël robot"]],['4.3','4 novembre 2026',["Écoute améliorée : le Père Noël dit « À toi ! », la lumière rouge s'allume tout de suite et tous les personnages se taisent tant qu'il écoute", "L'âge « huit ans » est mieux compris ; l'âge se choisit en deux temps (puce puis bouton « C'est bon »)", "Protection contre les touches involontaires : seuls les boutons réagissent, délai après chaque écran, double-tap et paume ignorés, boutons du haut en appui long", "L'écran reste allumé pendant l'utilisation", "Catalogue élargi : téléphones, consoles, tablettes, écouteurs, oreillers, couettes, chaussures, vêtements, sacs, beauté, sport… avec recherche par mots dans « Autre chose »", "Encadré du volet réduit", "Réglages : « Personnages tactiles » et correction du réglage « Parler plus vite »"]],['4.2','3 novembre 2026',["Nouvelle ouverture : un vieux volet métallique cuivré cache l'atelier ; on peut le soulever du doigt, il grince, puis il s'ouvre en accélérant et se range", "Gag du technicien : on l'entend visser le Père Noël derrière le volet ; surpris, il s'enfuit, le Père Noël robot se trahit, Mère Noël passe lui dire coucou", "Introduction plus courte, option « Ouverture animée » dans les Réglages", "Correction importante : les réactions des lutins à chaque réponse fonctionnent à nouveau", "Moins de bulles de texte quand la voix marche : elles s'affichent seulement si le Père Noël n'est pas entendu"]],['4.1','3 novembre 2026',["Le Père Noël écoute mieux : plus d'essais, meilleure reconnaissance du oui et du non, et un petit clavier en bas pour écrire la réponse quand il y a du bruit", "Le Père Noël parle un peu plus vite (réglage « Parler plus vite » dans les Réglages)", "Sept façons différentes d'annoncer un cadeau trouvé, et de réagir quand il se trompe : les lutins regardent, rient ou s'exclament", "Le traîneau qui traverse le mur se voit et s'entend beaucoup mieux", "Les lutins sont plus vivants et curieux ; les jambes ne se croisent plus", "Deux doigts sur l'écran : plus de zoom ni de déplacement", "Toutes les nouvelles phrases sont enregistrables dans le menu Concepteur"]],['4.0','3 novembre 2026',["Six façons différentes de se présenter pour le Père Noël (au hasard, jamais deux fois la même d'affilée)", "Marche des lutins plus naturelle : un vrai pas à chaque jambe, cadence accordée à la vitesse, demi-tour fluide"]],['3.9','3 novembre 2026',["Au tout début, le « Père Noël » se trahit : c'est un robot chercheur de cadeaux ! Oups… il reprend vite son rôle", "Une petite cabane de Noël en bois autour de la scène, comme accrochée (réglage « Cadre en bois » : Réglages › Avec / Sans le cadre)", "Surprise : le traîneau défonce le mur ! Les lutins réparent pendant que le Père Noël cherche ton cadeau", "Corps des personnages : bras et membres toujours bien attachés"]],['3.8','3 novembre 2026',["Le Père Noël s'adapte à l'âge : très attentif avec les tout-petits (encouragements « Bravo ! », il guide vers le gros bouton vert et répète jusqu'à 3 fois)", "Pour les 5-8 ans : aide plus légère", "Pour les grands : plus d'aide, il laisse répondre tranquillement"]],['3.7','3 novembre 2026',["Le Père Noël t'invite : « Viens près de moi », puis une sonnerie et « À toi ! » quand c'est ton tour, et il répète si tu ne réponds pas", "Père Noël : vraies mains (gants) et nouveau bonnet", "Lutins : jambes bien attachées au bassin", "Pour les 2-4 ans : très gros boutons, moins de texte, boutons qui pulsent pour montrer où toucher", "Toutes les icônes des boutons sont maintenant dessinées (plus d'emojis)"]],['3.6','3 novembre 2026',["Plus personne ne passe devant le Père Noël (sauf la Mère Noël, qui fait ce qu'elle veut)", "La Mère Noël se tient bien visible à côté du fauteuil"]],['3.5','3 novembre 2026',["Nouveau look « Livre de Noël » : tout est redessiné en vectoriel, net sur tous les écrans", "Père Noël, Mère Noël, lutins et décor repensés, avec une vraie perspective", "Les anciens styles restent choisissables dans Réglages"]],['3.4','3 novembre 2026',["Père Noël plus rond et assis tout près de toi, au premier plan", "Nouveau, pour les parents : Réglages › Concepteur — enregistrer sa propre voix pour chaque phrase du Père Noël, et régler l'apparence (taille, rondeur, position, couleurs, voix)", "La question sur les jeux d'extérieur est mieux formulée", "Texte système très agrandi : l'écran de jeu reste lisible et utilisable", "Mise à jour : le chargement reste visible à l'écran"]],['3.3','3 novembre 2026',["Atelier recalculé en vraie 3D d’après le décor : chaque lutin, meuble et personnage a sa taille réelle selon sa distance, et grandit quand il s’approche", "Père Noël refait avec sa planche complète : bras avec épaules et coudes, mains posées sur les genoux, la barbe passe devant les épaules ; il cligne des yeux, plisse les yeux et se caresse la barbe quand il réfléchit", "Les lutins tiennent leurs vrais outils dans la main (marteau, scie, pinceau, balai, éponge), dans le bon sens ; tous disent bonjour", "Le Père Noël parle comme dans Akinator : « Ton cadeau, est-ce qu’il a des roues ? » ; il répète ta réponse pour la valider, prend le temps de réfléchir, puis pose la question suivante", "Ton prénom s’écrit en grand à l’écran pour vérifier que c’est le bon", "Pour les tout-petits (5 ans et moins) : seulement Oui, Non et Je ne sais pas", "Écrans courts et paysage : tout reste visible, lutins mieux répartis", "Nouveau dans les Réglages : choix du style des images (illustrations ou dessin fait main)"]],['2.2','2 novembre 2026',["Le fauteuil du Père Noël reste fixe : seul le Père Noël bouge (respiration, pied, rire)","La bouche bouge nettement pendant toute la parole, pour le Père Noël et la Mère Noël","Réglage « Texte écrit à l’écran » : si tu le coupes, il n’y a plus que la voix"]],['2.1','2 novembre 2026',["Écran d’entrée : un toucher, et le Père Noël parle tout de suite (la voix se déverrouille dans ce toucher)","Le Père Noël se présente à chaque ouverture : qui il est, où on est, ce qu’il va faire, puis il attend ta réponse","Plus de prénom gardé d’une fois sur l’autre : chaque enfant arrive comme la première fois ; la liste reste pour les parents","Si le téléphone ne dit jamais qu’une phrase est finie, le jeu continue quand même","Réglages : bouton « Tester la voix » qui explique ce qui se passe sur ce téléphone"]],['2.0','2 novembre 2026',["Nouvel atelier entièrement redessiné, en profondeur : le fond est loin, les lutins du fond sont petits et passent derrière les établis, ceux de devant sont grands", "Le Père Noël est assis sur le côté, près de la cheminée : il te parle mais surveille aussi son atelier du coin de l’œil", "Onze lutins qui marchent, bricolent et se promènent partout, grande fenêtre sur la nuit, lampes, cheminée, sapin, cadeaux", "Plus aucune image incrustée : tout est dessiné dans l’appli (boutons, visiteurs, boule à neige)", "La voix du Père Noël est plus fiable : elle se déverrouille au premier toucher, parle phrase par phrase et se relance toute seule si le téléphone ne démarre pas"]],
 ['1.9','2 novembre 2026',["Le Père Noël parle d’une voix grave et te pose ses questions à voix haute", "Tu réponds avec ta voix : oui, non, je ne sais pas. S’il n’entend pas, il fait répéter trois fois, puis demande de toucher un bouton", "Il demande aussi ton prénom et ton âge à voix haute et vérifie qu’il a bien compris", "Musique de Noël douce et « Ho ho ho » du Père Noël", "Boutons musique et micro dans les réglages"]],['1.8','2 novembre 2026',["Pour être sûr du jouet, l’enfant voit l’image en grand et peut choisir un jouet voisin", "Le Père Noël lui demande de bien regarder avant de valider"]],['1.7','2 novembre 2026',["Nouveau décor : l’atelier du Père Noël en 3D", "Nouveaux gros boutons brillants pour répondre", "Le lutin gamer et le robot à bulles passent faire coucou (touche-les !)", "La boule à neige magique apparaît quand la liste est prête"]],['1.6','2 novembre 2026',["Le jouet trouvé apparaît sur une grande carte dorée qui brille, avec des étincelles et une pluie de confettis", "Une liste de 10 cadeaux se remplit case par case, puis le Père Noël dit qu’elle est pleine", "Gros boutons « pouce » pour les plus petits (5 ans et moins)"]],['1.5','2 novembre 2026',["Le Père Noël est assis sur son grand fauteuil de Père Noël, avec ses jambes et ses bottes", "Il ajuste ses lunettes de temps en temps (touche-les !), tape du pied et rit", "Mère Noël est un tout petit peu plus petite que lui"]],['1.4','2 novembre 2026',["Le Père Noël demande ton prénom et ton âge, s’en souvient et te parle avec le sérieux d’un vrai Père Noël", "Il retient ce que tu aimes d’une fois sur l’autre", "Nouvelle barbe : elle bouge quand il parle, sans aucun trou", "Le Père Noël est au centre ; Mère Noël, plus petite, passe de temps en temps lui faire un câlin", "Réglages parents : budget des idées et bouton pour oublier l’enfant"]],['1.3','2 novembre 2026',['Mère Noël est maintenant aussi grande que le Père Noël, debout à ses côtés, avec ses biscuits','Un renne passe parfois dans l\u2019atelier… et les lutins nettoient en vitesse','Touche le renne ou l\u2019écriteau « Atelier du Père Noël » pour le faire venir']],['1.2','2 novembre 2026',['Nouvel atelier tout en dessins animés : sapin qui scintille, cheminée, fenêtre enneigée, tapis, guirlandes','Père Noël, Mère Noël et lutins redessinés avec plus de détails','Touche un lutin pour le faire rire, attrape-le pour le déplacer','Touche le sapin, la cheminée ou la fenêtre : surprise !']],['1.1','2 novembre 2026',['Beaucoup plus de magasins : Amazon, Fnac, Cdiscount, Darty, Carrefour, Leclerc, Intermarché, Auchan, Super U, La Grande Récré, King Jouet, JouéClub, Cultura, Decathlon…','À la fin, le Père Noël dit à l\u2019enfant de passer le téléphone à ses parents','Espace parents : envoyer la liste par WhatsApp, SMS, e-mail ou partage, et voir où acheter chaque cadeau','Case « autre chose » quand le jouet n\u2019est pas dans le catalogue']],['1.0','2 novembre 2026',['Le Père Noël écoute, pose des questions et trouve le cadeau idéal','Mère Noël vérifie chaque idée avec lui','Les lutins courent, travaillent, tombent… et on peut les attraper','Le Père Noël note le cadeau sur son papier et on garde la liste']]];
 let prefs=Object.assign({age:null,budget:4,name:'',voice:true,sfx:true,music:true,mic:true,partner:'',slow:false,text:true},store.get('prefs',{}));
 function syncText(){document.body.classList.toggle('notext',prefs.text===false)}
@@ -328,13 +339,13 @@ const TOYPICS={"un-telephone-portable-smartphone": "data:image/webp;base64,UklGR
 function toySlug(n){return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function toyPic(t){const d=TOYPICS[toySlug(t.n)];return d?'<img class="tpic" alt="" src="'+d+'">':t.e}
 const RAW=`🧸|Un gros doudou tout doux|0-3|1|peluche calme animaux|Un compagnon à câliner et à emmener partout.
-🧱|De gros cubes à empiler|1-3|1|construire calme|Des blocs faciles à attraper pour faire des tours.
+🧱|De gros cubes à empiler|1-3|1|construire calme briques|Des blocs faciles à attraper pour faire des tours.
 🥁|Un tambour et des petits instruments|1-5|1|musique bruyant|Pour faire du bruit en rythme, à la maison !
 🚂|Un petit train en bois|2-5|2|vehicule construire calme|Des rails à assembler et un train qui roule.
 🎪|Un tapis d'éveil avec lumières et musiques|0-2|2|electronique calme musique|Un tapis pour jouer, toucher et écouter.
-📖|Un livre à toucher et à écouter|1-3|1|livre calme musique electronique|Des images, des matières et des sons à découvrir.
-🛴|Un porteur à roulettes|1-3|3|vehicule exterieur sport|Pour rouler tout seul, assis, comme un grand.
-🛁|Des jouets de bain|1-4|1|calme animaux|Des animaux qui flottent et éclaboussent dans la baignoire.
+📖|Un livre à toucher et à écouter|1-3|1|livre calme musique electronique ecouter|Des images, des matières et des sons à découvrir.
+🛴|Un porteur à roulettes|1-3|3|vehicule exterieur sport monter|Pour rouler tout seul, assis, comme un grand.
+🛁|Des jouets de bain|1-4|1|calme animaux eau|Des animaux qui flottent et éclaboussent dans la baignoire.
 🔨|Un établi de petit bricoleur|2-5|2|construire bruyant|Marteau, vis et outils pour bricoler comme les grands.
 🍳|Une cuisine pour jouer|2-6|3|cuisine calme|Casseroles, fruits et légumes pour cuisiner pour de faux.
 🛒|Une caisse de marchande|3-7|2|cuisine calme|On vend, on achète et on rend la monnaie !
@@ -345,27 +356,27 @@ const RAW=`🧸|Un gros doudou tout doux|0-3|1|peluche calme animaux|Un compagno
 👸|Une poupée princesse|3-8|2|poupee|Avec sa robe, sa couronne et ses accessoires.
 👶|Un poupon avec ses accessoires|2-6|2|poupee calme|Biberon, couche et doudou pour s'en occuper.
 🏠|Une maison de poupée|3-8|3|poupee construire calme|Des pièces à meubler et des personnages à installer.
-🦸|Des figurines de super-héros|4-10|1|heros poupee|Pour inventer des aventures pleines de bagarres gentilles.
+🦸|Des figurines de super-héros|4-10|1|heros poupee personnage|Pour inventer des aventures pleines de bagarres gentilles.
 🎭|Une panoplie de déguisement|3-9|2|deguisement|Pirate, fée, pompier… on devient ce qu'on veut !
 🧙|Un costume de magicien avec des tours|5-10|2|deguisement science|Baguette, cape et tours de magie pour épater la famille.
 🚗|Un circuit de petites voitures|3-8|2|vehicule construire|Des routes à monter, des loopings et des courses.
 🏎️|Une voiture télécommandée|5-12|3|vehicule telecommande electronique exterieur|Rapide, elle fonce partout !
-🛸|Un petit drone pour débuter|8-14|3|telecommande electronique exterieur espace|Il vole et filme, facile à piloter.
-🚀|Une fusée à construire|6-12|2|espace construire science|On l'assemble puis on rêve d'étoiles.
+🛸|Un petit drone pour débuter|8-14|3|telecommande electronique exterieur espace vole|Il vole et filme, facile à piloter.
+🚀|Une fusée à construire|6-12|2|espace construire science vole fabriquer|On l'assemble puis on rêve d'étoiles.
 🔭|Un télescope d'enfant|7-14|3|espace science exterieur|Pour regarder la Lune et les planètes.
 🧪|Un coffret d'expériences scientifiques|7-13|2|science creatif|Volcans, cristaux et réactions colorées.
 🔬|Un microscope|8-14|3|science|Pour découvrir un monde minuscule.
 🤖|Un robot à programmer|7-13|3|electronique science construire|Il avance, danse et obéit au code de l'enfant.
-🧱|Une grande boîte de briques de construction|4-12|2|construire creatif|Des milliers d'idées à assembler.
+🧱|Une grande boîte de briques de construction|4-12|2|construire creatif briques|Des milliers d'idées à assembler.
 🏗️|Un grand set de construction « ville »|5-12|3|construire vehicule|Gare, pompiers, chantier : toute une ville à bâtir.
-⚙️|Une maquette mécanique à monter|8-14|3|construire science|Engrenages et mécanismes qui marchent vraiment.
+⚙️|Une maquette mécanique à monter|8-14|3|construire science fabriquer|Engrenages et mécanismes qui marchent vraiment.
 🎨|Une boîte de peinture et de pinceaux|3-10|1|creatif calme|Pour barbouiller de couleurs sans modération.
-🖍️|Une grande mallette de dessin|5-12|2|creatif calme|Crayons, feutres et pastels pour les artistes.
-📿|Un kit de bracelets et de perles|6-12|1|creatif calme|On crée ses bijoux et on les offre.
-✂️|Un atelier de bricolage et de pâte à modeler|3-8|1|creatif calme|Coller, couper, modeler : on fabrique des trésors.
+🖍️|Une grande mallette de dessin|5-12|2|creatif calme|Crayons, feutres et pastels pour les artistes.|feutres crayons dessin
+📿|Un kit de bracelets et de perles|6-12|1|creatif calme fabriquer|On crée ses bijoux et on les offre.
+✂️|Un atelier de bricolage et de pâte à modeler|3-8|1|creatif calme fabriquer|Coller, couper, modeler : on fabrique des trésors.
 🧁|Un kit de pâtisserie pour enfant|5-12|2|cuisine creatif|On prépare des gâteaux pour de vrai.
 🎲|Un jeu de société en famille|6-12|2|jeu_societe duo|Des parties qui font rire jusqu'à tard.
-🃏|Un jeu de cartes rigolo|5-12|1|jeu_societe duo|Des règles simples et des fous rires.
+🃏|Un jeu de cartes rigolo|5-12|1|jeu_societe duo cartes|Des règles simples et des fous rires.
 🧠|Un jeu de logique pour réfléchir seul|7-14|1|puzzle calme|Des défis à résoudre niveau par niveau.
 🔤|Un jeu de lettres et de mots|7-14|2|jeu_societe puzzle|On cherche, on invente, on gagne des points.
 🤝|Un jeu où l'on gagne tous ensemble|4-9|2|jeu_societe duo calme|On joue ensemble contre le jeu : zéro dispute !
@@ -373,15 +384,15 @@ const RAW=`🧸|Un gros doudou tout doux|0-3|1|peluche calme animaux|Un compagno
 ♟️|Un jeu d'échecs|6-14|2|jeu_societe puzzle calme|Le roi des jeux de réflexion.
 🧩|Un puzzle de 500 pièces|9-14|1|puzzle calme|Pour de longues soirées de patience.
 🧩|Un puzzle de 100 pièces|5-8|1|puzzle calme|Un beau décor à reconstituer.
-⚽|Un ballon de foot|4-14|1|sport exterieur duo|Pour jouer au parc avec les copains.
-🏀|Un panier de basket|3-10|2|sport exterieur|Un panier à la bonne hauteur pour progresser.
-🛹|Un skateboard|7-14|3|sport exterieur vehicule|Pour faire des figures (avec casque !).
-🛼|Des rollers|6-14|3|sport exterieur vehicule|Glisser vite et bien protégé.
-🚲|Un vélo|4-12|4|sport exterieur vehicule|La liberté sur deux roues.
-🛴|Une trottinette|4-12|3|sport exterieur vehicule|Pour aller vite jusqu'à l'école.
+⚽|Un ballon de foot|4-14|1|sport exterieur duo ballon|Pour jouer au parc avec les copains.
+🏀|Un panier de basket|3-10|2|sport exterieur ballon|Un panier à la bonne hauteur pour progresser.
+🛹|Un skateboard|7-14|3|sport exterieur vehicule monter|Pour faire des figures (avec casque !).
+🛼|Des rollers|6-14|3|sport exterieur vehicule monter|Glisser vite et bien protégé.
+🚲|Un vélo|4-12|4|sport exterieur vehicule monter|La liberté sur deux roues.
+🛴|Une trottinette|4-12|3|sport exterieur vehicule monter|Pour aller vite jusqu'à l'école.
 🏓|Des raquettes pour jouer dehors|5-14|1|sport exterieur duo|Badminton ou ping-pong, on joue partout.
 🎯|Un jeu de fléchettes aimantées|6-12|1|sport jeu_societe|Viser juste sans danger.
-🪁|Un cerf-volant|5-12|1|exterieur|Du vent, des couleurs, du ciel !
+🪁|Un cerf-volant|5-12|1|exterieur vole|Du vent, des couleurs, du ciel !
 ⛺|Une tente pour faire une cabane|4-10|2|exterieur calme|Un coin à soi pour jouer ou dormir.
 🧭|Un kit d'explorateur|5-11|2|exterieur science animaux|Jumelles, boussole et carnet pour partir à l'aventure.
 🎸|Une guitare d'enfant|5-12|2|musique bruyant|Pour jouer ses premières chansons.
@@ -394,29 +405,29 @@ const RAW=`🧸|Un gros doudou tout doux|0-3|1|peluche calme animaux|Un compagno
 🌍|Un grand livre sur les animaux du monde|6-12|2|livre animaux science|Des photos et des records étonnants.
 🦁|Une peluche géante|2-8|3|peluche animaux calme|Aussi grande qu'un enfant !
 🐶|Un chiot en peluche qui marche et aboie|2-6|2|peluche electronique animaux|Il remue la queue et suit son maître.
-🐴|Un cheval à bascule|2-5|3|animaux calme|Au galop dans le salon !
+🐴|Un cheval à bascule|2-5|3|animaux calme monter|Au galop dans le salon !
 🐱|Un animal interactif qui réagit aux câlins|4-9|3|electronique animaux peluche|Il ronronne, bouge et répond.
-🎮|Une console de jeux vidéo|7-14|4|jeuvideo electronique television|Pour jouer sur écran (avec modération).
-🎧|Un casque audio pour enfant|6-14|2|musique electronique|Volume limité pour protéger les oreilles.
-📷|Un appareil photo d'enfant|5-12|2|creatif electronique nomade|Pour photographier le monde à sa façon.
+🎮|Une console de jeux vidéo|7-14|4|jeuvideo electronique television console|Pour jouer sur écran (avec modération).
+🎧|Un casque audio pour enfant|6-14|2|musique electronique ecouter|Volume limité pour protéger les oreilles.
+📷|Un appareil photo d'enfant|5-12|2|creatif electronique nomade photo|Pour photographier le monde à sa façon.
 ⌚|Une montre connectée pour enfant|6-12|2|electronique nomade|Chronomètre, jeux et réveil.
-🔦|Un projecteur d'étoiles pour la chambre|3-10|2|espace electronique calme|Le ciel étoilé au plafond.
-🌈|Une veilleuse magique|2-6|1|electronique calme|Des couleurs douces pour s'endormir.
+🔦|Un projecteur d'étoiles pour la chambre|3-10|2|espace electronique calme dormir|Le ciel étoilé au plafond.
+🌈|Une veilleuse magique|2-6|1|electronique calme dormir|Des couleurs douces pour s'endormir.
 🎪|Un théâtre de marionnettes|3-9|2|deguisement creatif|On invente des histoires et on joue la pièce.
-🛷|Une luge|3-12|2|exterieur sport|Dévaler les pentes enneigées.
-⛸️|Des patins à glace|6-14|3|sport exterieur|Glisser sur la patinoire.
+🛷|Une luge|3-12|2|exterieur sport monter|Dévaler les pentes enneigées.
+⛸️|Des patins à glace|6-14|3|sport exterieur monter|Glisser sur la patinoire.
 🏹|Un arc et ses flèches à ventouses|6-12|1|exterieur sport|Pour devenir un archer, sans aucun risque.
 🦄|Une licorne ou un poney à coiffer|3-9|2|poupee animaux|À brosser, à tresser, à décorer.
 💇|Une tête à coiffer|5-10|2|poupee creatif|Tresses, chignons : on s'entraîne.
 🐾|Des mini-figurines d'animaux à collectionner|4-12|1|poupee animaux|À collectionner et à faire vivre.
 🐜|Une ferme à fourmis|6-12|2|animaux science|Observer les galeries en direct.
 🌱|Un kit de jardinage|5-12|1|exterieur science creatif|Planter, arroser, regarder pousser.
-🫠|Un kit de slime|6-12|1|creatif science|Étirer, malaxer, colorer.
+🫠|Un kit de slime|6-12|1|creatif science fabriquer|Étirer, malaxer, colorer.
 🧲|Un jeu de magnets|4-8|1|construire science calme|Des formes qui s'attirent pour construire.
-🧰|Une vraie petite mallette de bricolage|6-12|2|construire|De vrais outils adaptés aux enfants.
+🧰|Une vraie petite mallette de bricolage|6-12|2|construire fabriquer|De vrais outils adaptés aux enfants.
 🚒|Un camion de pompiers|3-8|2|vehicule heros|Gyrophare et échelle pour sauver la ville.
-🚁|Un hélicoptère de sauvetage|3-8|2|vehicule heros|Pour des missions de secours.
-✈️|Un avion planeur à monter|8-14|2|vehicule construire exterieur|On le construit puis on le lance.
+🚁|Un hélicoptère de sauvetage|3-8|2|vehicule heros vole|Pour des missions de secours.
+✈️|Un avion planeur à monter|8-14|2|vehicule construire exterieur vole fabriquer|On le construit puis on le lance.
 🏴‍☠️|Un bateau de pirates|3-8|2|vehicule heros construire|Trésors, canons et bateau à explorer.
 📱|Un téléphone portable (smartphone)|8-14|4|techno telephone electronique jeuvideo nomade|Pour appeler, écrire, prendre des photos et jouer.|portable telephone smartphone mobile gsm
 📱|Un iPhone|9-14|4|techno telephone electronique jeuvideo nomade|Le téléphone d'Apple, avec un bel écran et un super appareil photo.|iphone apple portable telephone
@@ -426,36 +437,36 @@ const RAW=`🧸|Un gros doudou tout doux|0-3|1|peluche calme animaux|Un compagno
 💻|Un ordinateur portable|10-14|4|techno electronique jeuvideo nomade|Pour travailler, dessiner et jouer.|ordinateur pc laptop mac
 📲|Une tablette tactile|6-14|3|techno electronique jeuvideo creatif nomade|Un grand écran pour regarder, jouer et dessiner.|tablette ipad
 🧒|Une tablette pour enfant avec protection|4-9|3|techno electronique jeuvideo nomade|Une tablette solide avec contrôle des parents.|tablette enfant
-🎮|Une Nintendo Switch|6-14|4|techno jeuvideo electronique duo nomade television|La console qu'on emporte partout et qui se branche à la télé.|switch nintendo console mario
-🎮|Une PlayStation 5|9-14|4|techno jeuvideo electronique duo television|Une console de salon très puissante.|playstation ps5 sony console
-🎮|Une Xbox|9-14|4|techno jeuvideo electronique duo television|Une console de salon pour jouer seul ou en ligne.|xbox microsoft console
-🕹️|Une console portable|7-14|3|techno jeuvideo electronique nomade|Une console qui tient dans la poche.|console portable game boy steam deck
+🎮|Une Nintendo Switch|6-14|4|techno jeuvideo electronique duo nomade television console|La console qu'on emporte partout et qui se branche à la télé.|switch nintendo console mario
+🎮|Une PlayStation 5|9-14|4|techno jeuvideo electronique duo television console|Une console de salon très puissante.|playstation ps5 sony console play play5 playstation5
+🎮|Une Xbox|9-14|4|techno jeuvideo electronique duo television console|Une console de salon pour jouer seul ou en ligne.|xbox microsoft console
+🕹️|Une console portable|7-14|3|techno jeuvideo electronique nomade console|Une console qui tient dans la poche.|console portable game boy steam deck
 🎮|Une manette supplémentaire|7-14|2|techno jeuvideo electronique duo television|Pour jouer à deux sur la console.|manette joystick
-💿|Un jeu vidéo à choisir|6-14|2|techno jeuvideo electronique duo television|Un nouveau jeu pour la console.|jeu video minecraft fifa mario pokemon fortnite roblox
+💿|Un jeu vidéo à choisir|6-14|2|techno jeuvideo electronique duo television personnage|Un nouveau jeu pour la console.|jeu video minecraft fifa mario pokemon fortnite roblox
 🥽|Un casque de réalité virtuelle|10-14|4|techno jeuvideo electronique television|Pour se promener dans des mondes virtuels.|casque vr realite virtuelle oculus meta quest
-🎧|Un casque audio sans fil|8-14|3|techno electronique musique nomade|Pour écouter sa musique sans fil.|casque audio bluetooth
-🎧|Des écouteurs sans fil|8-14|3|techno electronique musique nomade|Petits, pratiques, avec une belle sonorité.|ecouteurs airpods bluetooth
-🔊|Une enceinte bluetooth|7-14|2|techno electronique musique bruyant nomade|De la musique partout, même dans le jardin.|enceinte haut parleur bluetooth
-📷|Un appareil photo instantané|7-14|3|techno electronique creatif nomade|On prend la photo et elle sort tout de suite.|appareil photo polaroid instax
-🎥|Une caméra d'action|10-14|3|techno electronique sport exterieur nomade|Pour filmer ses exploits et ses balades.|camera gopro video
+🎧|Un casque audio sans fil|8-14|3|techno electronique musique nomade ecouter|Pour écouter sa musique sans fil.|casque audio bluetooth
+🎧|Des écouteurs sans fil|8-14|3|techno electronique musique nomade ecouter|Petits, pratiques, avec une belle sonorité.|ecouteurs airpods bluetooth air pods ecouteur
+🔊|Une enceinte bluetooth|7-14|2|techno electronique musique bruyant nomade ecouter|De la musique partout, même dans le jardin.|enceinte haut parleur bluetooth
+📷|Un appareil photo instantané|7-14|3|techno electronique creatif nomade photo|On prend la photo et elle sort tout de suite.|appareil photo polaroid instax
+🎥|Une caméra d'action|10-14|3|techno electronique sport exterieur nomade photo|Pour filmer ses exploits et ses balades.|camera gopro video
 📚|Une liseuse|8-14|3|techno electronique livre calme nomade|Des centaines de livres dans une seule tablette.|liseuse kindle livre
 🎤|Une station de karaoké avec lumières|6-13|3|techno electronique musique bruyant|Pour chanter fort avec des effets de lumière.|karaoke micro chanter
-🛏️|Un oreiller moelleux|3-14|1|maison calme|Pour des nuits tout en douceur.|oreiller coussin lit dormir
-🛌|Une couette bien chaude|3-14|2|maison calme|Pour être au chaud dans son lit.|couette duvet lit dormir
-🛌|Une parure de lit avec son héros préféré|3-14|2|maison calme heros|Housse de couette et taie d'oreiller à motifs.|parure housse couette drap lit
-🧣|Un plaid tout doux|3-14|1|maison calme peluche|Pour se blottir sur le canapé.|plaid couverture
+🛏️|Un oreiller moelleux|3-14|1|maison calme dormir|Pour des nuits tout en douceur.|oreiller coussin lit dormir
+🛌|Une couette bien chaude|3-14|2|maison calme dormir|Pour être au chaud dans son lit.|couette duvet lit dormir
+🛌|Une parure de lit avec son héros préféré|3-14|2|maison calme heros personnage dormir|Housse de couette et taie d'oreiller à motifs.|parure housse couette drap lit
+🧣|Un plaid tout doux|3-14|1|maison calme peluche dormir|Pour se blottir sur le canapé.|plaid couverture
 🛋️|Un pouf ou un fauteuil gonflable|5-14|2|maison calme|Pour lire et se détendre dans sa chambre.|pouf fauteuil sac gonflable
-💡|Une lampe de chevet ou une guirlande lumineuse|4-14|1|maison electronique calme|Pour décorer et éclairer la chambre.|lampe veilleuse guirlande chambre
-🧸|Un coussin doudou géant|2-10|2|maison peluche calme|Un énorme coussin pour les câlins.|coussin doudou
+💡|Une lampe de chevet ou une guirlande lumineuse|4-14|1|maison electronique calme dormir|Pour décorer et éclairer la chambre.|lampe veilleuse guirlande chambre
+🧸|Un coussin doudou géant|2-10|2|maison peluche calme dormir|Un énorme coussin pour les câlins.|coussin doudou
 🖥️|Un bureau avec sa chaise|6-14|4|maison calme creatif|Pour faire ses devoirs et dessiner.|bureau chaise chambre
-🩴|Des chaussons doudou|2-14|1|vetement chaussures maison calme|Pour avoir bien chaud aux pieds.|chaussons pantoufles
+🩴|Des chaussons doudou|2-14|1|vetement chaussures maison calme dormir|Pour avoir bien chaud aux pieds.|chaussons pantoufles
 👟|Une paire de baskets|5-14|3|vetement chaussures sport|Pour courir, sauter et être à la mode.|baskets chaussures sneakers nike adidas
 ⚽|Des chaussures de foot|6-14|3|vetement chaussures sport exterieur|Pour marquer des buts.|crampons chaussures foot
 🥾|Des bottes de pluie ou de neige|2-12|2|vetement chaussures exterieur|Pour sauter dans les flaques.|bottes pluie neige
 🩰|Des chaussures de danse|4-14|2|vetement chaussures sport|Pour danser comme une étoile.|danse ballerines chaussons
 👕|Un sweat à capuche|6-14|2|vetement|Bien chaud et à la mode.|sweat pull hoodie vetement
 ⚽|Un maillot de foot de son équipe|5-14|2|vetement sport|Aux couleurs de l'équipe préférée.|maillot foot equipe
-🌙|Un pyjama rigolo|2-14|1|vetement maison calme|Pour faire de beaux rêves.|pyjama nuit
+🌙|Un pyjama rigolo|2-14|1|vetement maison calme dormir|Pour faire de beaux rêves.|pyjama nuit
 🧥|Un manteau ou une doudoune|3-14|3|vetement exterieur|Pour affronter l'hiver bien au chaud.|manteau doudoune blouson veste
 🧤|Un bonnet, une écharpe et des gants|2-14|1|vetement exterieur|Pour ne pas avoir froid.|bonnet echarpe gants
 👖|Un jean ou un jogging|4-14|2|vetement|Des vêtements confortables.|jean jogging pantalon vetement
@@ -468,88 +479,112 @@ const RAW=`🧸|Un gros doudou tout doux|0-3|1|peluche calme animaux|Un compagno
 💅|Du vernis et un kit manucure|6-14|1|mode creatif|Des couleurs pour les ongles.|vernis ongles manucure
 🕶️|Des lunettes de soleil|4-14|1|mode vetement|Pour avoir la classe.|lunettes soleil
 🧴|Un coffret de soins et de beauté|9-14|2|mode calme|Des produits doux pour prendre soin de soi.|soin beaute creme parfum
-🃏|Des cartes à collectionner|6-14|1|jeu_societe duo|Pour collectionner et échanger avec les copains.|cartes pokemon panini yu gi oh
-🧱|Une grande boîte de briques technique|8-14|3|construire science|Des engins qui bougent à construire.|lego technic
+🃏|Des cartes à collectionner|6-14|1|jeu_societe duo cartes|Pour collectionner et échanger avec les copains.|cartes pokemon panini yu gi oh
+🧱|Une grande boîte de briques technique|8-14|3|construire science briques|Des engins qui bougent à construire.|lego technic
 📖|Un manga ou une bande dessinée|8-14|1|livre calme|Des aventures à dévorer.|manga bd bande dessinee
 🎲|Un jeu de société pour grands enfants|10-14|2|jeu_societe duo puzzle|Stratégie et fous rires à plusieurs.|jeu societe ados
 🎹|Un piano électronique|5-14|3|musique electronique|Pour apprendre à jouer de la musique.|piano clavier
 🎸|Une vraie guitare|8-14|3|musique|Pour jouer ses chansons préférées.|guitare
 🥁|Une batterie électronique|8-14|4|musique bruyant electronique|Pour faire le batteur.|batterie
 🎁|Une carte cadeau|8-14|2|techno|Pour choisir lui-même son cadeau.|carte cadeau bon achat
-🚁|Un vrai drone avec caméra|10-14|4|techno telecommande electronique exterieur|Pour filmer d'en haut.|drone camera
-🛹|Un hoverboard ou une trottinette électrique|10-14|4|vehicule electronique exterieur sport techno|Pour rouler très vite.|hoverboard trottinette electrique
-🏀|Un ballon de basket|5-14|1|sport exterieur duo|Pour s'entraîner et jouer avec les copains.|basket ballon
+🚁|Un vrai drone avec caméra|10-14|4|techno telecommande electronique exterieur vole photo|Pour filmer d'en haut.|drone camera
+🛹|Un hoverboard ou une trottinette électrique|10-14|4|vehicule electronique exterieur sport techno monter|Pour rouler très vite.|hoverboard trottinette electrique
+🏀|Un ballon de basket|5-14|1|sport exterieur duo ballon|Pour s'entraîner et jouer avec les copains.|basket ballon
 🏓|Un jeu de tennis de table|7-14|3|sport duo|À jouer en famille.|ping pong tennis de table
 🥋|Une tenue de sport et d'arts martiaux|5-14|2|sport vetement|Pour s'entraîner comme un champion.|judo karate kimono sport
 🧸|Une grande peluche à son nom|2-14|2|peluche calme|Une peluche à câliner toute l'année.|peluche nounours
 🧩|Un puzzle de 1000 pièces|10-14|2|puzzle calme|Un grand défi pour les patients.|puzzle 1000
-🧪|Un kit de fabrication de parfums et de savons|7-14|2|creatif science mode|On invente ses propres produits.|savon parfum kit
+🧪|Un kit de fabrication de parfums et de savons|7-14|2|creatif science mode fabriquer|On invente ses propres produits.|savon parfum kit
 🔭|Un kit d'astronome|9-14|3|espace science techno|Pour regarder la Lune et les planètes.|astronomie telescope
-🎬|Un kit de youtubeur avec trépied et micro|9-14|3|techno creatif electronique|Pour filmer des vidéos.|youtube video micro trepied
-🏰|Un château Playmobil avec ses chevaliers|4-10|3|construire heros poupee|Un grand château à installer avec des chevaliers.|playmobil chateau chevalier
-🚒|Un camion de pompiers Playmobil|4-9|2|vehicule heros construire|Avec sirène et pompiers à installer.|playmobil pompier camion
-🐴|Une écurie Playmobil avec ses chevaux|4-10|2|animaux poupee construire|Pour soigner et promener les chevaux.|playmobil cheval ecurie poney
-🏙️|Une grande boîte Lego City|5-10|3|construire vehicule heros|Police, pompiers ou chantier à construire.|lego city police pompier camion
-🚀|Un set Lego Star Wars|7-14|3|construire heros espace|Un vaisseau culte à construire brique par brique.|lego star wars vaisseau faucon
-⚙️|Un Lego Technic|9-14|3|construire vehicule techno|Une voiture ou un engin avec de vrais mécanismes.|lego technic voiture moteur
-👭|Un set Lego Friends|6-12|2|construire poupee creatif|Des mini-poupées et leur maison à construire.|lego friends maison
-🧱|Un gros seau de briques de construction|4-10|2|construire creatif|Des centaines de briques pour inventer ce qu'on veut.|lego briques seau mega bloks
+🎬|Un kit de youtubeur avec trépied et micro|9-14|3|techno creatif electronique photo|Pour filmer des vidéos.|youtube video micro trepied
+🏰|Un château Playmobil avec ses chevaliers|4-10|3|construire heros poupee briques|Un grand château à installer avec des chevaliers.|playmobil chateau chevalier
+🚒|Un camion de pompiers Playmobil|4-9|2|vehicule heros construire briques|Avec sirène et pompiers à installer.|playmobil pompier camion
+🐴|Une écurie Playmobil avec ses chevaux|4-10|2|animaux poupee construire briques|Pour soigner et promener les chevaux.|playmobil cheval ecurie poney
+🏙️|Une grande boîte Lego City|5-10|3|construire vehicule heros briques|Police, pompiers ou chantier à construire.|lego city police pompier camion
+🚀|Un set Lego Star Wars|7-14|3|construire heros espace personnage briques|Un vaisseau culte à construire brique par brique.|lego star wars vaisseau faucon
+⚙️|Un Lego Technic|9-14|3|construire vehicule techno briques|Une voiture ou un engin avec de vrais mécanismes.|lego technic voiture moteur
+👭|Un set Lego Friends|6-12|2|construire poupee creatif briques|Des mini-poupées et leur maison à construire.|lego friends maison
+🧱|Un gros seau de briques de construction|4-10|2|construire creatif briques|Des centaines de briques pour inventer ce qu'on veut.|lego briques seau mega bloks
 👸|Une poupée Barbie|4-10|1|poupee mode|La poupée mannequin avec ses tenues.|barbie mannequin
 🏠|Une maison de Barbie|4-10|3|poupee maison construire|Une maison de rêve avec plusieurs pièces.|barbie maison dream house
 🚗|Un coffret de voitures Hot Wheels|4-10|1|vehicule|Des petites voitures rapides à faire rouler.|hot wheels voitures miniatures
 🛣️|Une piste de course Hot Wheels|5-10|2|vehicule construire|Looping et virages pour des courses folles.|hot wheels circuit piste looping
 🔫|Un pistolet Nerf|6-14|2|sport exterieur heros|Il tire des fléchettes en mousse, sans danger.|nerf pistolet fleches blaster
-🃏|Un classeur et des cartes Pokémon|6-14|1|jeu_societe duo|Pour collectionner, échanger et jouer.|pokemon cartes classeur pikachu booster
-⚡|Une peluche Pikachu|3-12|1|peluche animaux heros|La peluche jaune qui fait des étincelles.|pokemon pikachu peluche
-🎮|Un jeu Pokémon pour la console|7-14|2|jeuvideo electronique|Attraper tous les Pokémon dans une grande aventure.|pokemon jeu switch nintendo
-🍄|Un jeu Mario pour la console|5-14|2|jeuvideo electronique|Courir et sauter avec le plombier moustachu.|mario jeu switch nintendo luigi kart
-🗡️|Un jeu Zelda pour la console|9-14|2|jeuvideo electronique|Une grande aventure dans un monde magique.|zelda jeu switch link
-🦔|Un jeu Sonic pour la console|6-14|2|jeuvideo electronique|Courir à toute vitesse avec le hérisson bleu.|sonic jeu hérisson
-⛏️|Un jeu Minecraft pour la console|7-14|2|jeuvideo electronique construire|Construire et explorer un monde en cubes.|minecraft jeu cubes creeper
-🧟|Un jeu de figurines Minecraft|6-12|2|construire heros|Steve, creepers et décors à assembler.|minecraft figurines steve creeper
-👸|Un costume de la Reine des neiges|3-9|2|deguisement poupee|Une robe bleue scintillante d'Elsa.|reine des neiges elsa anna frozen robe
-❄️|Une poupée Elsa qui chante|3-8|2|poupee electronique musique|Elle chante et brille.|reine des neiges elsa poupee chante
-🕷️|Un costume de Spider-Man|3-10|2|deguisement heros|Le costume du super-héros araignée.|spiderman spider-man costume araignee
-🕸️|Des lance-toiles Spider-Man|4-10|2|heros exterieur|Pour lancer des toiles comme un super-héros.|spiderman lance toile gant
-🦇|Un costume de Batman|3-10|2|deguisement heros|Cape et masque de chauve-souris.|batman costume cape
-🛡️|Un bouclier et un marteau de super-héros|4-10|2|heros deguisement|Pour jouer aux Avengers.|avengers captain thor marvel bouclier marteau
-🐕|Une Pat'Patrouille : la tour de contrôle|3-7|3|vehicule heros construire|Les chiots héros et leurs véhicules.|pat patrouille chiens tour controle
-🐶|Un véhicule Pat'Patrouille avec son chiot|3-7|1|vehicule heros animaux|Marcus, Chase ou Stella à bord.|pat patrouille chase marcus stella ryder
-🐕|Une peluche Bluey|2-7|1|peluche animaux|Le petit chien bleu de la télé.|bluey bingo chien peluche
-🏡|La maison de Bluey|3-7|2|maison poupee animaux|Toute la famille Heeler à jouer.|bluey maison famille
+🃏|Un classeur et des cartes Pokémon|6-14|1|jeu_societe duo cartes personnage|Pour collectionner, échanger et jouer.|pokemon cartes classeur pikachu booster
+⚡|Une peluche Pikachu|3-12|1|peluche animaux heros personnage|La peluche jaune qui fait des étincelles.|pokemon pikachu peluche
+🎮|Un jeu Pokémon pour la console|7-14|2|jeuvideo electronique personnage|Attraper tous les Pokémon dans une grande aventure.|pokemon jeu switch nintendo
+🍄|Un jeu Mario pour la console|5-14|2|jeuvideo electronique personnage|Courir et sauter avec le plombier moustachu.|mario jeu switch nintendo luigi kart
+🗡️|Un jeu Zelda pour la console|9-14|2|jeuvideo electronique personnage|Une grande aventure dans un monde magique.|zelda jeu switch link
+🦔|Un jeu Sonic pour la console|6-14|2|jeuvideo electronique personnage|Courir à toute vitesse avec le hérisson bleu.|sonic jeu hérisson
+⛏️|Un jeu Minecraft pour la console|7-14|2|jeuvideo electronique construire personnage|Construire et explorer un monde en cubes.|minecraft jeu cubes creeper
+🧟|Un jeu de figurines Minecraft|6-12|2|construire heros personnage|Steve, creepers et décors à assembler.|minecraft figurines steve creeper
+👸|Un costume de la Reine des neiges|3-9|2|deguisement poupee personnage|Une robe bleue scintillante d'Elsa.|reine des neiges elsa anna frozen robe
+❄️|Une poupée Elsa qui chante|3-8|2|poupee electronique musique personnage|Elle chante et brille.|reine des neiges elsa poupee chante
+🕷️|Un costume de Spider-Man|3-10|2|deguisement heros personnage|Le costume du super-héros araignée.|spiderman spider-man costume araignee
+🕸️|Des lance-toiles Spider-Man|4-10|2|heros exterieur personnage|Pour lancer des toiles comme un super-héros.|spiderman lance toile gant
+🦇|Un costume de Batman|3-10|2|deguisement heros personnage|Cape et masque de chauve-souris.|batman costume cape
+🛡️|Un bouclier et un marteau de super-héros|4-10|2|heros deguisement personnage|Pour jouer aux Avengers.|avengers captain thor marvel bouclier marteau
+🐕|Une Pat'Patrouille : la tour de contrôle|3-7|3|vehicule heros construire personnage|Les chiots héros et leurs véhicules.|pat patrouille chiens tour controle
+🐶|Un véhicule Pat'Patrouille avec son chiot|3-7|1|vehicule heros animaux personnage|Marcus, Chase ou Stella à bord.|pat patrouille chase marcus stella ryder
+🐕|Une peluche Bluey|2-7|1|peluche animaux personnage|Le petit chien bleu de la télé.|bluey bingo chien peluche
+🏡|La maison de Bluey|3-7|2|maison poupee animaux personnage|Toute la famille Heeler à jouer.|bluey maison famille
 🦄|Une licorne en peluche géante|3-10|2|peluche animaux|Douce comme un nuage.|licorne peluche arc en ciel
 🍑|Une Squishmallow|3-14|1|peluche calme|La peluche ronde et ultra douce à serrer fort.|squishmallow squishmallows
-🧸|Un Tonie et sa Toniebox|3-8|2|musique electronique calme|Une boîte à histoires que les enfants pilotent seuls.|toniebox tonie histoires conte
+🧸|Un Tonie et sa Toniebox|3-8|2|musique electronique calme ecouter|Une boîte à histoires que les enfants pilotent seuls.|toniebox tonie histoires conte
 ⌚|Une montre bracelet colorée|5-12|1|mode nomade|Une jolie montre pour lire l'heure tout seul.|montre bracelet heure
 👢|Des chaussures à lumières|3-8|2|vetement chaussures|Elles clignotent à chaque pas.|chaussures lumiere led
 ⛑️|Un casque de vélo et des protections|5-14|2|sport exterieur vetement|Pour rouler en sécurité.|casque velo protections genouilleres
-🥱|Un pyjama déguisement|3-10|1|vetement deguisement maison|Un pyjama de licorne, de dinosaure ou de super-héros.|pyjama combinaison kigurumi
-🛏️|Un lit cabane|3-9|4|maison calme construire|Un lit en forme de maison.|lit cabane
+🥱|Un pyjama déguisement|3-10|1|vetement deguisement maison dormir|Un pyjama de licorne, de dinosaure ou de super-héros.|pyjama combinaison kigurumi
+🛏️|Un lit cabane|3-9|4|maison calme construire dormir|Un lit en forme de maison.|lit cabane
 🧳|Une valise à roulettes|5-14|2|sac nomade|Pour partir en voyage.|valise bagage roulettes
 💧|Une gourde isotherme|5-14|1|sac nomade|Pour boire en classe.|gourde bouteille
 👜|Un petit sac à main|4-14|1|sac mode|Pour ranger ses petits trésors.|sac main bandouliere
 🧴|Un parfum pour enfant|7-14|2|mode|Une odeur fraîche et douce.|parfum eau de toilette
 🪮|Un coffret coiffure|4-12|1|mode creatif|Barrettes, élastiques et peignes.|coiffure barrette cheveux
-🧶|Un kit de bracelets brésiliens|7-14|1|creatif mode|Pour tresser des bracelets.|bracelets bresiliens perles fil
-🫧|Du slime et un kit pour en fabriquer|6-14|1|creatif science|Ça s'étire et ça fait des bulles.|slime pate gluante
+🧶|Un kit de bracelets brésiliens|7-14|1|creatif mode fabriquer|Pour tresser des bracelets.|bracelets bresiliens perles fil
+🫧|Du slime et un kit pour en fabriquer|6-14|1|creatif science fabriquer|Ça s'étire et ça fait des bulles.|slime pate gluante
 🍳|Une dinette avec casseroles et vaisselle|3-7|2|cuisine maison|Pour inviter les peluches à manger.|dinette cuisine vaisselle
 🧁|Un robot pâtissier pour enfant|6-14|2|cuisine creatif|Pour faire des gâteaux avec les parents.|patisserie gateau cuisine robot
 🐕|Un chien robot qui obéit|5-12|3|electronique animaux techno|Il marche et répond à la voix.|chien robot interactif
 🐱|Un furby ou une peluche qui parle|5-10|2|electronique peluche animaux|Elle bouge, parle et chante.|furby peluche interactive parle
-🥚|Une peluche surprise L.O.L.|4-10|1|poupee creatif|Il faut défaire les couches pour la découvrir.|lol surprise poupee boule
-🌟|Une poupée Miraculous Ladybug|4-10|1|poupee heros|L'héroïne rouge à pois noirs.|miraculous ladybug
+🥚|Une peluche surprise L.O.L.|4-10|1|poupee creatif personnage|Il faut défaire les couches pour la découvrir.|lol surprise poupee boule
+🌟|Une poupée Miraculous Ladybug|4-10|1|poupee heros personnage|L'héroïne rouge à pois noirs.|miraculous ladybug
 🦖|Un dinosaure télécommandé|5-10|3|dinosaures telecommande electronique|Il marche et rugit sur ordre.|dinosaure telecommande robot
 🚂|Un circuit de train électrique|4-10|3|vehicule construire|Rails, tunnels et locomotive.|train electrique circuit gare
 🧪|Un coffret de petit chimiste|8-14|2|science creatif|Expériences et réactions étonnantes.|chimie experiences laboratoire
 📺|Une télé pour sa chambre|8-14|4|television electronique|Pour regarder ses dessins animés.|television ecran tele
-🏊|Une piscine gonflable|3-10|3|exterieur|Pour s'éclabousser l'été.|piscine gonflable
+🏊|Une piscine gonflable|3-10|3|exterieur eau|Pour s'éclabousser l'été.|piscine gonflable
 🐹|Un hamster ou un petit animal|6-14|3|animaux|Un compagnon à soigner (avec l'accord des parents).|hamster lapin animal chat chien
 🔭|Des jumelles d'explorateur|5-12|1|exterieur science|Pour observer les oiseaux de loin.|jumelles explorateur
-🧱|Des Kapla pour construire des tours|4-14|2|construire creatif|Des planchettes en bois à empiler.|kapla planchettes bois
+🧱|Des Kapla pour construire des tours|4-14|2|construire creatif briques|Des planchettes en bois à empiler.|kapla planchettes bois
 🪀|Un yoyo ou une toupie|6-12|1|sport exterieur|Pour faire des tours d'adresse.|yoyo toupie beyblade
-🌀|Un set de toupies Beyblade|6-14|2|jeu_societe duo sport|Un combat de toupies.|beyblade toupie`;
+🌀|Un set de toupies Beyblade|6-14|2|jeu_societe duo sport|Un combat de toupies.|beyblade toupie
+🤸|Un trampoline|4-14|4|exterieur sport|Pour sauter très haut dans le jardin, avec un filet de sécurité.|trampoline sauter saut jardin
+🐠|Un aquarium avec ses poissons|6-14|3|animaux maison calme eau|Des poissons à regarder et à nourrir (avec l'accord des parents).|aquarium poisson poissons rouge
+🔵|Des billes et leur sac|5-12|1|exterieur duo|Pour jouer aux billes dans la cour avec les copains.|billes bille calot calots agate
+🔫|Un pistolet à eau|4-12|1|exterieur duo eau|Pour s'arroser quand il fait chaud.|pistolet eau arroser arrosage
+👶|Un bébé poupon qui pleure et qui boit|2-7|2|poupee electronique calme|Un bébé à consoler, à nourrir au biberon et à bercer.|bebe pleure poupon biberon boit pipi
+💃|Un tapis de danse lumineux|5-12|2|musique electronique sport|On danse en suivant les flèches qui s'allument.|tapis danse danser
+🐱|Un chaton en peluche qui ronronne|2-8|2|peluche animaux electronique calme|Un petit chat tout doux qui ronronne quand on le caresse.|chat chaton minou ronronne
+🎩|Un Monopoly|8-14|2|jeu_societe duo calme|Acheter des rues et construire des maisons, en famille.|monopoly
+🃏|Un jeu de cartes Uno|6-14|1|jeu_societe duo calme cartes|Le jeu de cartes de couleurs où il faut crier « Uno » !|uno cartes
+🖊️|Des feutres et des crayons de couleur|3-12|1|creatif calme|Une grande boîte de couleurs pour dessiner et colorier.|feutres feutre crayons crayon couleur couleurs coloriage colorier
+🚛|Un camion poubelle|2-7|2|vehicule bruyant|Il soulève les poubelles et fait du bruit comme le vrai.|camion poubelle benne eboueur
+👗|Une robe de princesse|3-9|2|deguisement mode|Une belle robe qui tourne, avec sa couronne.|princesse robe couronne deguisement`;
 const TOYS=RAW.split('\n').map((l,i)=>{const [e,n,ag,p,tg,d,kw]=l.split('|');const [a,b]=ag.split('-').map(Number);return {i,e,n,a,b,p:+p,tags:new Set(tg.split(' ')),d,kw:kw||''}});
 const Q2={ /* question ; ce que le Père Noël retient si oui ; si non */
+  monter:["Ton cadeau, est-ce qu’on monte dessus pour rouler ou pour glisser ?","On monte sur ton cadeau pour rouler ou glisser","On ne monte pas sur ton cadeau"],
+  ballon:["Ton cadeau, est-ce qu’on y joue avec un ballon ?","Ton cadeau, c’est avec un ballon","Ton cadeau, ce n’est pas un ballon"],
+  cartes:["Ton cadeau, est-ce que ce sont des cartes ?","Ton cadeau, ce sont des cartes","Ton cadeau, ce ne sont pas des cartes"],
+  personnage:["Ton cadeau, est-ce qu’il y a un personnage de dessin animé ou de jeu vidéo que tu adores ?","Ton cadeau a un personnage que tu adores","Ton cadeau n’a pas de personnage de dessin animé"],
+  console:["Ton cadeau, est-ce que c’est une console de jeux vidéo ?","Ton cadeau, c’est une console de jeux","Ton cadeau n’est pas une console"],
+  dormir:["Ton cadeau, est-ce qu’il sert pour dormir, la nuit ?","Ton cadeau sert pour dormir","Ton cadeau n’est pas pour dormir"],
+  eau:["Ton cadeau, est-ce qu’il va dans l’eau ?","Ton cadeau va dans l’eau","Ton cadeau ne va pas dans l’eau"],
+  vole:["Ton cadeau, est-ce qu’il vole dans le ciel ?","Ton cadeau vole dans le ciel","Ton cadeau ne vole pas"],
+  ecouter:["Ton cadeau, est-ce qu’il sert à écouter de la musique ou des histoires ?","Ton cadeau sert à écouter","Ton cadeau n’est pas pour écouter"],
+  photo:["Ton cadeau, est-ce qu’il prend des photos ou des vidéos ?","Ton cadeau prend des photos","Ton cadeau ne prend pas de photos"],
+  briques:["Ton cadeau, est-ce que ce sont des petites pièces à assembler, comme des briques ?","Ton cadeau, ce sont des pièces à assembler","Ton cadeau, ce ne sont pas des pièces à assembler"],
+  fabriquer:["Ton cadeau, est-ce qu’on fabrique quelque chose avec ses mains, comme des bracelets ou de la pâte à modeler ?","Avec ton cadeau, on fabrique des choses avec ses mains","Ton cadeau, ce n’est pas pour fabriquer avec ses mains"],
   construire:["Ton cadeau, est-ce qu’on peut construire des choses avec ?","Avec ton cadeau, on construit des choses","Ton cadeau, ce n’est pas pour construire"],
   creatif:["Ton cadeau, est-ce qu’il sert à dessiner ou à colorier ?","Ton cadeau sert à dessiner et à colorier","Ton cadeau, ce n’est pas pour dessiner"],
   peluche:["Ton cadeau, est-ce qu’il est tout doux, pour faire des câlins ?","Ton cadeau est tout doux","Ton cadeau n’est pas une peluche"],
@@ -3042,13 +3077,24 @@ function bindElf(e){let sx=0,sy=0,dragged=false,box=e.el.querySelector('.eb'),on
     if(e.home){e.tx=e.home[0];e.ty=e.home[1]}else{e.tx=e.x;e.ty=e.landY}};
   box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up)}
 function elfSay(e,txt,force){if(LISTEN)return;if(running&&!force)return;const b=document.createElement('div');b.className='ebub';b.textContent=txt;const p=toStage(e.x,e.y-EH*KY(e.y)*1.05);b.style.left=p[0]+'px';b.style.top=p[1]+'px';layer.appendChild(b);setTimeout(()=>b.remove(),1600)}
-function sparkle(cx,cy,chars,n){const r=stage.getBoundingClientRect();for(let i=0;i<(n||8);i++){const e=document.createElement('span');e.className='spark';e.textContent=pick(chars);e.style.left=(cx-r.left+rand(-18,18))+'px';e.style.top=(cy-r.top+rand(-8,8))+'px';e.style.setProperty('--dx',rand(-50,50)+'px');e.style.animationDelay=rand(0,.25)+'s';stage.appendChild(e);setTimeout(()=>e.remove(),1500)}}
+function sparkle(cx,cy,chars,n){const r=stage.getBoundingClientRect();n=n||8;if(liteOn())n=Math.ceil(n/2);for(let i=0;i<n;i++){const e=document.createElement('span');e.className='spark';e.textContent=pick(chars);e.style.left=(cx-r.left+rand(-18,18))+'px';e.style.top=(cy-r.top+rand(-8,8))+'px';e.style.setProperty('--dx',rand(-50,50)+'px');e.style.animationDelay=rand(0,.25)+'s';stage.appendChild(e);setTimeout(()=>e.remove(),1500)}}
 
 /* =====================  MISE EN ROUTE  ===================== */
 buildDecor();makeElves();
 let last=performance.now(),T0=last;
-(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-T0)/1000;
-  if(!document.hidden){stepLine(dt);for(const e of elves)stepElf(e,dt);stepSanta(t,dt);stepMrs(t,dt);stepDeer(t,dt);
+/* ===== mode léger pour les tablettes peu puissantes : choisi tout seul (ou dans les Réglages) ===== */
+const LITE={on:false,fr:[],t0:0,done:false,
+  set(v){this.on=!!v;document.body.classList.toggle('lite',this.on)},
+  init(){const m=prefs.anim||'auto';if(m==='lite')return this.set(true);if(m==='full')return this.set(false);
+    let slow=false;try{slow=store.get('liteAuto',0)===1||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=1)}catch(e){}this.set(slow)},
+  shutP(){let p=false;try{p=document.body.classList.contains('shut')&&!SH.busy&&SH.sy>-20}catch(e){}document.body.classList.toggle('shutp',p);return p},
+  /* on mesure l'atelier 5 secondes ; s'il n'arrive pas à suivre, on passe en léger et on s'en souvient */
+  meas(now){if(this.done||this.on||(prefs.anim||'auto')!=='auto')return;if(document.hidden||document.body.classList.contains('shut')||document.querySelector('.ov')){this.fr=[];this.t0=0;return}
+    if(!this.t0){this.t0=now;this.fr=[];return}if(now-this.t0<1500)return;this.fr.push(now);
+    if(now-this.t0>6500){const n=this.fr.length,fps=n>1?(n-1)/((this.fr[n-1]-this.fr[0])/1000):60;this.done=true;if(fps<42){try{store.set('liteAuto',1)}catch(e){}this.set(true)}else{try{store.set('liteAuto',0)}catch(e){}}}}};
+LITE.init();
+(function loop(now){if(LITE.on&&now-last<30){requestAnimationFrame(loop);return}LITE.meas(now);const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-T0)/1000;
+  if(!document.hidden){const sp=LITE.shutP();stepLine(sp?0:dt);for(const e of elves)if(!sp||e===TECH)stepElf(e,dt);stepSanta(t,dt);stepMrs(t,dt);stepDeer(t,dt);
     if(mess){mess.age+=dt;if(mess.work>=4.5||mess.age>25)finishMess()}}
   requestAnimationFrame(loop)})(last);
 /* le Père Noël jette un œil à l'atelier de temps en temps */
@@ -3065,7 +3111,7 @@ function shootingStar(){const a=toStage(500,520),b=toStage(690,700);const e=docu
   e.animate([{transform:'translate(0,0) rotate(43deg)',opacity:1},{transform:`translate(${b[0]-a[0]}px,${b[1]-a[1]}px) rotate(43deg)`,opacity:0}],{duration:1100,easing:'ease-in'});setTimeout(()=>e.remove(),1200)}
 
 /* =====================  CONFETTIS  ===================== */
-function confetti(n){const c=['🎉','✨','⭐','🎊','❄️','🎁'];for(let i=0;i<(n||36);i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(c);s.style.left=rand(0,96)+'%';s.style.fontSize=rand(14,28)+'px';s.style.animationDelay=rand(0,.8)+'s';s.style.animationDuration=rand(1.8,3)+'s';stage.appendChild(s);setTimeout(()=>s.remove(),4200)}}
+function confetti(n){const c=['🎉','✨','⭐','🎊','❄️','🎁'];n=n||36;if(liteOn())n=Math.ceil(n/2);for(let i=0;i<n;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(c);s.style.left=rand(0,96)+'%';s.style.fontSize=rand(14,28)+'px';s.style.animationDelay=rand(0,.8)+'s';s.style.animationDuration=rand(1.8,3)+'s';stage.appendChild(s);setTimeout(()=>s.remove(),4200)}}
 
 /* =====================  LE JEU DES QUESTIONS  ===================== */
 let G=null;let running=false;
@@ -3080,11 +3126,12 @@ function newGame(){
 const alive=()=>{const L=G.pool.filter(x=>!G.proposed.has(x.t.i)),a=L.filter(x=>x.w>0.01);return a.length>=6?a:L.slice().sort((x,y)=>y.w-x.w).slice(0,Math.max(a.length,6))};
 function pickQuestion(){const L=alive();const tot=L.reduce((s,x)=>s+x.w,0);if(!tot)return null;let best=null,bs=9;
   for(const tag of TAGS){if(G.asked.has(tag))continue;let m=0;for(const x of L)if(x.t.tags.has(tag))m+=x.w;const p=m/tot;if(p<.07||p>.93)continue;const s=Math.abs(p-.5)+Math.random()*.04;if(s<bs){bs=s;best=tag}}return best}
-function applyAnswer(tag,a){G.asked.add(tag);if(a==='dk')return;
+function applyAnswer(tag,a){G.asked.add(tag);if(a==='dk')return;(G.hist=G.hist||[]).push({tag,a});
   for(const x of G.pool){const m=x.t.tags.has(tag);
-    if(a==='yes')x.w*=m?1:.08;else if(a==='no')x.w*=m?.08:1;else if(a==='py')x.w*=m?1:.45;else if(a==='pn')x.w*=m?.45:1}}
+    if(a==='yes')x.w*=m?1:AW.hard;else if(a==='no')x.w*=m?AW.hard:1;else if(a==='py')x.w*=m?1:AW.soft;else if(a==='pn')x.w*=m?AW.soft:1}}
+const AW={hard:.3,soft:.6,share:.45,back:1.3};
 function ready(){const L=alive().sort((a,b)=>b.w-a.w);if(!L.length)return {none:true};const tot=L.reduce((s,x)=>s+x.w,0);const share=L[0].w/tot;
-  if(G.n>=G.minN&&share>.3)return L[0].t;if(G.n>=14)return L[0].t;if(!pickQuestion())return L[0].t;return null}
+  if(G.n>=G.minN&&share>AW.share)return L[0].t;if(G.n>=14)return L[0].t;if(!pickQuestion())return L[0].t;return null}
 const LEADS=['Dis-moi,','Alors,','Hmm,','Et puis,','Voyons voir,','Question suivante :'];
 const ICONS={
  'btn-oui':'<circle cx="20" cy="20" r="17" fill="#1f7a3b"/><circle cx="20" cy="20" r="17" fill="none" stroke="#ffe9a8" stroke-width="2.5"/><path d="M11 21 L17 27 L29 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -3099,7 +3146,7 @@ function renderAnswerButtons(){const b=$('#btns');
 const UNDO_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0,-5)"/></svg>';
 function undoHTML(){return G&&G.snaps&&G.snaps.length?'<button class="btn soft wide" id="undo">'+UNDO_SVG+' Je me suis trompé</button>':''}
 function undoLast(){if(!running||!G||!G.snaps||!G.snaps.length)return;ac();sfx.pop();const sn=G.snaps.pop();G.gen=(G.gen||0)+1;cancelListen();sayTok++;stopSpeech();idleStop();
-  G.pool.forEach((x,k)=>{x.w=sn.w[k]});G.asked=sn.asked;G.n=sn.n;G.liked=sn.liked;G.lastAns=sn.lastAns;try{store.set('likes',sn.likes)}catch(e){}G.cur=null;santaEl.classList.remove('think');
+  G.pool.forEach((x,k)=>{x.w=sn.w[k]});G.asked=sn.asked;G.hist=sn.hist||[];G.n=sn.n;G.liked=sn.liked;G.lastAns=sn.lastAns;try{store.set('likes',sn.likes)}catch(e){}G.cur=null;santaEl.classList.remove('think');
   const t=sn.tag,g2=G.gen;setLine('santa','D’accord, on reprend cette question.');say('santa','D’accord, on reprend cette question.',{keep:true}).then(()=>{if(!running||!G||G.gen!==g2||G.cur)return;turn(t)})}
 function dots(){let h='<div class="prog">';for(let i=0;i<Math.min(14,Math.max(G.minN,G.n+1));i++)h+=`<i class="${i<G.n?'on':''}"></i>`;return h+'</div>'}
 const lf=t=>t.charAt(0).toLowerCase()+t.slice(1);
@@ -3107,8 +3154,14 @@ const LIKE={construire:'construire des choses',creatif:'dessiner et bricoler',pe
 const ACK={yes:['Bien.','Je note.','Très bien.','Je vois.'],py:['Hm, je vois.','D’accord.'],no:['D’accord.','Je comprends.','Soit.'],pn:['Hm.','Je comprends.'],dk:['Ce n’est pas grave.','Pas de souci.']};
 const NM=(a,b)=>prefs.name?a.replace(/\{n\}/g,prefs.name):(b==null?a.replace(/\{n\}[, …]*/g,''):b);
 function likedTop(){const lk=store.get('likes',{});return Object.entries(lk).filter(([k,v])=>v>=2&&LIKE[k]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}
-async function turn(again){const r=again?null:ready();if(r&&r.none)return showIdeas();if(r)return propose(r);
-  const tag=again||pickQuestion();G.cur=tag;if(!again)G.n++;renderAnswerButtons();
+/* avant de proposer, le Père Noël vérifie une chose propre à ce cadeau (une seule fois par cadeau) */
+function verifyTag(t){const L=alive().filter(x=>x.t!==t);const tot=L.reduce((s,x)=>s+x.w,0)||1;let best=null,bs=.6;
+  for(const tag of t.tags){if(!QUESTIONS[tag]||G.asked.has(tag))continue;let m=0;for(const x of L)if(x.t.tags.has(tag))m+=x.w;const p=m/tot;if(p<bs){bs=p;best=tag}}return best}
+function decide(){const r=ready();if(r&&r.none)return {none:1};
+  if(r){if(G.vfor!==r.i&&G.n<16){const vt=verifyTag(r);if(vt){G.vfor=r.i;return {q:vt}}}return {p:r}}
+  const tag=pickQuestion();return tag?{q:tag}:{none:1}}
+async function turn(again){let tag=again;if(!again){const d=decide();if(d.none)return showIdeas();if(d.p)return propose(d.p);tag=d.q}
+  G.cur=tag;if(!again)G.n++;renderAnswerButtons();
   const q=QUESTIONS[tag];
   await say('santa',q,{sub:dots()});
   if(!running||!G||G.cur!==tag)return;
@@ -3117,7 +3170,7 @@ async function turn(again){const r=again?null:ready();if(r&&r.none)return showId
   if(a&&a.q&&running&&G&&G.cur===tag){G.cur=null;G.gen=(G.gen||0)+1;cancelListen();sayTok++;stopSpeech();findGift(a.q,tag);return}
   if(a&&typeof a==='string'&&running&&G&&G.cur===tag)answer(a)}
 const ANSLBL={yes:'✅ Oui',no:'❌ Non',py:'👍 Plutôt oui',pn:'👎 Plutôt non',dk:'🤷 Je ne sais pas'};
-async function answer(a){if(!running||!G||!G.cur)return;const tag=G.cur;G.cur=null;cancelListen();sayTok++;stopSpeech();(G.snaps=G.snaps||[]).push({tag,w:G.pool.map(x=>x.w),asked:new Set(G.asked),n:G.n,liked:G.liked.slice(),lastAns:G.lastAns,likes:JSON.parse(JSON.stringify(store.get('likes',{}))),gen0:G.gen||0});const gen=G.gen=(G.gen||0)+1;G.lastAns=a;elfInterest(a==='yes'?3:1,a==='yes');
+async function answer(a){if(!running||!G||!G.cur)return;const tag=G.cur;G.cur=null;cancelListen();sayTok++;stopSpeech();(G.snaps=G.snaps||[]).push({tag,hist:(G.hist||[]).slice(),w:G.pool.map(x=>x.w),asked:new Set(G.asked),n:G.n,liked:G.liked.slice(),lastAns:G.lastAns,likes:JSON.parse(JSON.stringify(store.get('likes',{}))),gen0:G.gen||0});const gen=G.gen=(G.gen||0)+1;G.lastAns=a;elfInterest(a==='yes'?3:1,a==='yes');
   if(a==='yes'||a==='py'){if(!G.liked.includes(tag))G.liked.push(tag);const lk=store.get('likes',{});lk[tag]=(lk[tag]||0)+(a==='yes'?1:.5);store.set('likes',lk)}
   applyAnswer(tag,a);$('#btns').innerHTML=undoHTML();{const u=$('#undo');if(u)u.onclick=undoLast}
   /* 1. il répète ce qu'il a compris : l'enfant voit que sa réponse est prise */
@@ -3156,10 +3209,13 @@ async function propose(t){G.found=t;G.props++;G.proposed.add(t.i);running=true;
   const vv=pickNR('prop',V);try{vv[0]()}catch(e){}
   setLine('santa',vv[1].split('. ')[0].split('… ')[0],'<b>'+esc(t.n)+'</b>… est-ce bien cela ?');
   await say('santa',vv[1],{keep:true});
-  if(!(G&&G.found===t&&$('#ok')))return;const v=await voiceListen(parseYN,{hint:'Dis : oui, c’est ça, ou non'});if(!(G&&G.found===t&&$('#ok')))return;if(v==='yes'||v==='py')$('#ok').click();else if(v==='no'||v==='pn')$('#ko').click()}
+  if(!(G&&G.found===t&&$('#ok')))return;const v=await voiceListen(parseYN,{hint:'Dis : oui, c’est ça, ou non'});if(!(G&&G.found===t&&$('#ok')))return;if(v==='yes')$('#ok').click();else if(v==='py')($('#nr')||$('#ok')).click();else if(v==='no'||v==='pn')$('#ko').click()}
+/* le cadeau proposé n'était pas le bon : on rapproche ou on éloigne les cadeaux voisins, et on redonne un peu de chance à ceux qu'une réponse avait écartés (l'enfant a pu se tromper) */
+function rejectW(t,near){for(const x of G.pool)if(x.t!==t){let common=0;t.tags.forEach(g=>{if(x.t.tags.has(g))common++});if(near){if(common>=2)x.w*=1.8;else if(common===0)x.w*=.7}else{if(common>=2)x.w*=.5;else if(common===1)x.w*=.85}}
+  for(const h of (G.hist||[])){if(h.a!=='yes'&&h.a!=='no')continue;for(const x of G.pool){const m=x.t.tags.has(h.tag);if((h.a==='yes'&&!m)||(h.a==='no'&&m))x.w*=AW.back}}
+  G.minN=G.n+1}
 async function reject(t,near){$('#card').hidden=true;
-  for(const x of G.pool)if(x.t!==t){let common=0;t.tags.forEach(g=>{if(x.t.tags.has(g))common++});if(near){if(common>=2)x.w*=1.8;else if(common===0)x.w*=.7}else{if(common>=2)x.w*=.5;else if(common===1)x.w*=.85}}
-  G.minN=G.n+1;
+  rejectW(t,near);
   if(G.props>=3)return showIdeas();
   elvesReact('oops');
   say('santa',near?pickNR('near',['Presque ? Ah ! Je me rapproche.','Presque ! Alors je cherche tout près.','Chaud, chaud ! Je continue.']):pickNR('rej',[NM('Ah, ce n’est pas tout à fait cela, {n} ? Ne t’inquiète pas, je continue de chercher.','Ah, ce n’est pas tout à fait cela ? Ne t’inquiète pas, je continue de chercher.'),'Hmm. Je vais chercher mieux.','Pas de problème. On continue.','Oups ! Je me suis trompé. Mes lutins ont dû mal me souffler.','Zut ! Ma machine à cadeaux a un petit souci. On reprend !','Ah ! Pas celui-là. Je réfléchis encore un peu.','Oh, la boulette ! Je cherche autre chose.']),{bubble:true});await sleep(1900);turn()}
@@ -3269,7 +3325,7 @@ function fxCands(q){const out=new Map(),put=(v,m)=>{if((out.get(v)||0)<m)out.set
   if(s.length>=4)(FX.ph.get(phon(s))||[]).forEach(v=>put(v,.7));
   if(s.length>=5){const mx=s.length>=8?2:1;FX.voc.forEach((_,v)=>{if(Math.abs(v.length-s.length)<=mx&&v[0]===s[0]&&lev2(s,v)<=mx)put(v,mx===2?.55:.65)})}
   return out}
-const PHR=[[/casse tetes?/g,'puzzle'],[/patins? a roulettes?/g,'rollers'],[/pistolet a eau/g,'pistolet'],[/rouge a levres?/g,'maquillage'],[/chat noir/g,'chat'],[/casques? (de |a )?(velo|skate|trottinette|roller|rollers|moto)/g,'casque velo protection'],[/poisson rouge/g,'poisson'],[/sabre laser/g,'epee'],[/jeu de patience/g,'puzzle'],[/jeu de magie/g,'magicien']];
+const PHR=[[/\bair ?pods?\b/g,'airpods'],[/\bla play\b|\bune play\b|\bplay ?station\b/g,'playstation'],[/\bjeux? de cartes?\b/g,'cartes'],[/casse tetes?/g,'puzzle'],[/patins? a roulettes?/g,'rollers'],[/rouge a levres?/g,'maquillage'],[/chat noir/g,'chat'],[/casques? (de |a )?(velo|skate|trottinette|roller|rollers|moto)/g,'casque velo protection'],[/poisson rouge/g,'poisson'],[/sabre laser/g,'epee'],[/jeu de patience/g,'puzzle'],[/jeu de magie/g,'magicien']];
 function findToys(q,max){if(!FX)fxBuild();const age=prefs.age||0,toks=[];let qn=nT(q);PHR.forEach(([r,s])=>{qn=qn.replace(r,s)});qn.split(' ').forEach(r=>{if(r.length>=2&&!FSTOP.has(r)&&!toks.includes(r))toks.push(r)});if(!toks.length)return [];
   const cand=toks.map(fxCands),res=[];
   for(const t of TOYS){let sc=0,hit=0;const m=FX.toyW[t.i];cand.forEach((c,ci)=>{let b=0;c.forEach((qq,v)=>{const w=m.get(v);if(w){const x=qq*(w/3)*(qq>=1?FX.idf.get(v):Math.min(3,FX.idf.get(v)));if(x>b)b=x}});if(b>0){if(FX.raw[t.i].has(toks[ci]))b*=1.2;hit++;sc+=b}});
@@ -3470,6 +3526,7 @@ function showSettings(){const sw=(id,on,l)=>`<div class="row"><div class="grow">
   const body=sw('sV',prefs.voice,'Voix du Père Noël')+sw('sX',prefs.text!==false,'Texte écrit à l’écran (sinon : voix seulement)')+sw('sS',prefs.sfx,'Bruitages et clochettes')+sw('sL',prefs.slow,'Parler plus doucement')+sw('sFast',prefs.fast,'Parler plus vite')+sw('sSh',prefs.shutter!==false,'Ouverture animée (volet et technicien)')+sw('sTc',prefs.touchChars===true,'Personnages tactiles (sinon seuls les boutons réagissent)')+sw('sM',prefs.music!==false,'Musique de Noël')+sw('sI',prefs.mic!==false,'Le Père Noël écoute les réponses (micro)')+
   `<span class="lab">Budget des idées de cadeaux</span><div class="chips" id="sB">${[[1,'20 € max'],[2,'50 € max'],[3,'100 € max'],[4,'Peu importe']].map(b=>`<button class="chip ${prefs.budget===b[0]?'on':''}" data-b="${b[0]}">${b[1]}</button>`).join('')}</div>
   <span class="lab">Cadre en bois de cabane autour de la scène</span><div class="chips" id="sCab">${[[true,'Avec le cadre'],[false,'Sans le cadre']].map(y=>`<button class="chip ${(prefs.cabin!==false)===y[0]?'on':''}" data-c="${y[0]}">${y[1]}</button>`).join('')}</div>
+  <span class="lab">Animation de l’atelier</span><div class="chips" id="sAn">${[['auto','Automatique'],['lite','Légère (tablette lente)'],['full','Complète']].map(y=>`<button class="chip ${(prefs.anim||'auto')===y[0]?'on':''}" data-a="${y[0]}">${y[1]}</button>`).join('')}</div><div class="small" id="sAnI">${LITE.on?'En ce moment : animation légère.':'En ce moment : animation complète.'}</div>
   <span class="lab">Style des images (l’appli redémarre)</span><div class="chips" id="sY">${[['c','Livre de Noël'],['a','Illustrations'],['b','Dessin fait main']].map(y=>`<button class="chip ${(prefs.style||'c')===y[0]?'on':''}" data-y="${y[0]}">${y[1]}</button>`).join('')}</div>
   <div class="row"><div class="grow"><b>Enfant : ${prefs.name?esc(prefs.name):'sans prénom'}${prefs.age?', '+prefs.age+' ans':''}</b><div class="small">Gardé seulement sur cet appareil</div></div><button class="btn" id="sF" style="min-height:44px">Oublier</button></div>`+
   `<span class="lab">Identifiant partenaire Amazon (à compléter par un adulte)</span><input type="text" id="sP" maxlength="40" autocomplete="off" placeholder="à compléter" value="${esc(prefs.partner||'')}">
@@ -3481,6 +3538,7 @@ function showSettings(){const sw=(id,on,l)=>`<div class="row"><div class="grow">
   dialog('Réglages',body,[['Fermer',()=>{prefs.partner=($('#sP')||{value:''}).value.trim();savePrefs()}]],box=>{
     const tg=(id,k)=>{$('#'+id).onclick=()=>{prefs[k]=!prefs[k];$('#'+id).textContent=prefs[k]?'Oui':'Non';savePrefs();if(k==='voice'){syncVoiceBtn();if(!prefs.voice)stopSpeech()}}};tg('sV','voice');tg('sS','sfx');$('#sX').onclick=()=>{prefs.text=prefs.text===false;savePrefs();$('#sX').textContent=prefs.text!==false?'Oui':'Non';syncText()};tg('sL','slow');tg('sFast','fast');$('#sTc').onclick=()=>{prefs.touchChars=!prefs.touchChars;savePrefs();$('#sTc').textContent=prefs.touchChars?'Oui':'Non';window.__applyKid&&window.__applyKid()};$('#sSh').onclick=()=>{prefs.shutter=prefs.shutter===false;savePrefs();$('#sSh').textContent=prefs.shutter!==false?'Oui':'Non'};tg('sI','mic');$('#sM').onclick=()=>{ac();prefs.music=prefs.music===false;savePrefs();$('#sM').textContent=prefs.music!==false?'Oui':'Non';if(prefs.music===false)stopMusic();else startMusic();syncMusicBtn()};
     box.querySelectorAll('#sCab .chip').forEach(c=>c.onclick=()=>{prefs.cabin=c.dataset.c==='true';savePrefs();applyCabin();box.querySelectorAll('#sCab .chip').forEach(x=>x.classList.toggle('on',x===c))});
+    box.querySelectorAll('#sAn .chip').forEach(c=>c.onclick=()=>{prefs.anim=c.dataset.a;savePrefs();LITE.done=false;LITE.t0=0;try{store.set('liteAuto',0)}catch(e){}LITE.init();box.querySelectorAll('#sAn .chip').forEach(x=>x.classList.toggle('on',x===c));const i=$('#sAnI');if(i)i.textContent=LITE.on?'En ce moment : animation légère.':'En ce moment : animation complète.'});
     box.querySelectorAll('#sY .chip').forEach(c=>c.onclick=()=>{if((prefs.style||'c')===c.dataset.y)return;prefs.style=c.dataset.y;savePrefs();setTimeout(()=>location.reload(),150)});
     box.querySelectorAll('#sB .chip').forEach(c=>c.onclick=()=>{prefs.budget=+c.dataset.b;savePrefs();box.querySelectorAll('#sB .chip').forEach(x=>x.classList.toggle('on',x===c))});
     $('#sF').onclick=()=>{forgetChild();closeDlg();showHome()};$('#sT').onclick=()=>{closeDlg();testVoice()};
@@ -3533,9 +3591,9 @@ function yn1(t){t=(t||'').toLowerCase().replace(/[’]/g,"'");
  if(/c'est pas|pas [çc]a|pas (du tout )?d'accord|c'est faux|\bfaux\b|\bno{2,}n*\b/.test(t))return 'no';
  if(/^\s*(si|beaucoup|[àa] fond)\s*$/.test(t))return 'yes';
  if(/plut[oô]t non|pas tout [àa] fait|pas trop|pas vraiment|bof|pas beaucoup|un peu non|moyen/.test(t))return 'pn';
- if(/plut[oô]t oui|un peu|peut[- ]?[eê]tre|pourquoi pas|assez|si on veut/.test(t))return 'py';
+ if(/plut[oô]t oui|un peu|peut[- ]?[eê]tre|pourquoi pas|assez|si on veut|presque|[çc]a se peut/.test(t))return 'py';
  const neg=/\b(non|nom|nah|no|nein|nan|nope|jamais|pas du tout|j'aime pas|je n'aime pas|je veux pas|pas envie|beurk|berk|nul|nulle|bof)\b/.test(t);
- const pos=/\b(oui|oue|oué|ouè|wi|ouep|oh oui|ouais|ouai|ouaip|yep|yes|bien s[uû]r|carr[ée]ment|exactement|tout [àa] fait|absolument|volontiers|[ée]videmment|j'adore|j'aime|trop|grave|d'accord|ok|c'est [çc]a|voil[àa])\b/.test(t);
+ const pos=/\b(oui|oue|oué|ouè|wi|ouep|oh oui|ouais|ouai|ouaip|yep|yes|bien s[uû]r|carr[ée]ment|exactement|tout [àa] fait|absolument|volontiers|[ée]videmment|j'adore|j'aime|trop|grave|d'accord|ok|okay|ok[ée]|o+u+i+s*|vrai|c'est [çc]a|voil[àa])(?![a-zàâçéèêëîïôûùüœ])/.test(t);
  if(/j'aime pas|je n'aime pas/.test(t))return 'no';
  if(neg&&!pos)return 'no';if(pos&&!neg)return /\bpas\b|\bn'/.test(t)&&!/pas mal|n'importe/.test(t)?'no':'yes';return null}
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};

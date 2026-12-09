@@ -1,7 +1,10 @@
 {
- "version": "4.13",
+ "version": "4.14",
  "date": "9 décembre 2026",
  "notes": [
-  "Flèche retour : à l'accueil, l'appli propose de quitter."
+  "Plus fluide sur les tablettes peu puissantes : l’appli le voit toute seule et passe en animation légère (réglable dans les Réglages).",
+  "Le Père Noël trouve mieux : 12 nouvelles questions (console, cartes, dormir, ballon…), une question de vérification avant de proposer, et une erreur de réponse ne fait plus perdre le bon cadeau.",
+  "12 nouveaux cadeaux (trampoline, aquarium, billes, pistolet à eau, Monopoly, Uno, bébé qui pleure…) et des mots d’enfants mieux compris (« la play », « AirPods »…).",
+  "À la voix : « ouais », « okay », « voilà » sont compris ; « presque » quand il propose un cadeau veut dire « presque »."
  ]
 }
