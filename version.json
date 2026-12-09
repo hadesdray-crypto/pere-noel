@@ -1,10 +1,7 @@
 {
- "version": "4.11",
- "date": "4 novembre 2026",
+ "version": "4.12",
+ "date": "9 décembre 2026",
  "notes": [
-  "Recherche de cadeau beaucoup plus fine : mots de tous les jours, fautes, mots mal entendus, catégories, photos",
-  "Bouton « Je sais déjà ce que je veux » et jouet cité à la voix reconnu tout de suite",
-  "« Presque ! » ou « Pas du tout » pour guider le Père Noël",
-  "Vraies images pour une cinquantaine de jouets"
+  "Espace parents et réglages : seulement avec le code des grands à 6 chiffres. Plus de petit calcul pour entrer."
  ]
 }
